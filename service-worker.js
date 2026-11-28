@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kisanmitra-ai-v22';
+const CACHE_NAME = 'kisanmitra-ai-v23';
 const STATIC_ASSETS = [
   '/',
   '/static/style.css',

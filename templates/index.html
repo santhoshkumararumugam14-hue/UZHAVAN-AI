@@ -128,11 +128,26 @@
         <div id="c2-hero-card" class="c2-hero-card">
           <div class="c2-hero-top">
             <div>
-              <div class="c2-intel-pill"><span class="live-green-dot"></span> KisanMitra Agri-Intel Active</div>
-              <h2 class="c2-hero-greeting" id="c2-hero-greeting" data-base-name="{{ current_farmer.full_name.split()[0] if current_farmer else 'Murugan' }}">
-                Vanakkam {{ current_farmer.full_name.split()[0] if current_farmer else 'Murugan' }}! 👋
-              </h2>
-              <div class="c2-hero-farm">🌾 Chengalpattu · 2.5 Acre · Clay Soil</div>
+              <div class="c2-intel-pill"><span class="live-green-dot"></span> <span id="c2-intel-pill-text">KisanMitra Agri-Intel Active</span></div>
+              {% if current_farmer %}
+                <h2 class="c2-hero-greeting" id="c2-hero-greeting" data-logged-in="1" data-base-name="{{ current_farmer.full_name.split()[0] }}">
+                  Vanakkam {{ current_farmer.full_name.split()[0] }}! 👋
+                </h2>
+                <div class="c2-hero-farm" id="c2-hero-farm" data-logged-in="1">
+                  {% if farmer_history %}
+                    🌾 {{ farmer_history[0].district }} · {{ farmer_history[0].acreage }} Acre · {{ farmer_history[0].soil }} Soil
+                  {% else %}
+                    🌾 {{ current_farmer.full_name }} — Ready for your next crop plan
+                  {% endif %}
+                </div>
+              {% else %}
+                <h2 class="c2-hero-greeting" id="c2-hero-greeting" data-logged-in="0">
+                  Welcome to KisanMitra AI! 👋
+                </h2>
+                <div class="c2-hero-farm" id="c2-hero-farm" data-logged-in="0">
+                  🌾 Select your district, soil &amp; land size below (or Login to load your saved farm)
+                </div>
+              {% endif %}
             </div>
           </div>
           <div class="c2-hero-badges">

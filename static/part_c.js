@@ -12,6 +12,7 @@
   }
 
   function setQuickLang(mode) {
+    localStorage.setItem("uzhavan_quick_lang", mode);
     document.querySelectorAll(".lang-pill-btn").forEach(b => {
       b.classList.toggle("active", b.dataset.qlang === mode);
     });
@@ -21,10 +22,7 @@
       setLang("English");
     } else if (mode === "Tanglish" && typeof setLang === "function") {
       setLang("English");
-      const heroSub = document.getElementById("c2-hero-greeting");
-      if (heroSub && heroSub.dataset.baseName) {
-        heroSub.textContent = `Vanakkam ${heroSub.dataset.baseName}! 👋`;
-      }
+      applyExtraLang("Tanglish");
     }
   }
 
@@ -135,19 +133,41 @@
 
   const EXTRA_LANG = {
     "தமிழ்": {
+      intelPill: "உழவன் நண்பன் வேளாண் நுண்ணறிவு",
+      heroGuestGreet: "உழவன் நண்பன் AI-க்கு வரவேற்கிறோம்! 👋",
+      heroGuestSub: "🌾 கீழே உங்கள் மாவட்டம், மண் & நில அளவை தேர்வு செய்யுங்கள் (அல்லது உள்நுழையவும்)",
+      heroUserPrefix: "வணக்கம்",
       navDiary: "நாட்குறிப்பு", navDoctor: "மருத்துவர்", navFertilizer: "உரம்", navChat: "உதவி",
       featSuggest: "பயிர் பரிந்துரை", featDoctor: "பயிர் மருத்துவர்", featDiary: "பண்ணை நாட்குறிப்பு", featChat: "தமிழில் கேளுங்கள்",
-      demoBtn: "🎯 மாதிரி (நீதிபதிகளுக்கு)",
+      demoBtn: "🎯 மாதிரி",
       diaryTitle: "📒 என் பண்ணை நாட்குறிப்பு",
       doctorTitle: "🩺 பயிர் நோய் மருத்துவர்", doctorCam: "📸 இலை புகைப்படம் எடுக்க", doctorGal: "📁 கேலரியில் பதிவேற்ற",
       sympTitle: "🌿 அறிகுறி சரிபார்ப்பு (TNAU 12 நோய்கள்)", sympYellow: "1. இலை மஞ்சளாக உள்ளதா?", sympSpots: "2. இலையில் புள்ளிகள் உள்ளதா?", sympCrop: "பயிர்", sympBtn: "🩺 அறிகுறியை சரிபார்",
       fertTitle: "🧪 உரக் கணக்கீடு (TNAU 2024)", fertCrop: "பயிர்", fertAcres: "நிலம் (ஏக்கர்)", fertDist: "மாவட்டம்", fertBtn: "🧮 உரம் & செலவு கணக்கிடு", fertSplit: "உரச் செலவு பகிர்வு",
       chatTitle: "உழவன் நண்பன்", chatPh: "பயிர், லாபம், விதைப்பு தேதி பற்றி கேளுங்கள்..."
     },
+    "Tanglish": {
+      intelPill: "KisanMitra Agri-Intel Active",
+      heroGuestGreet: "Vanakkam! KisanMitra AI-ku Varaverkirom! 👋",
+      heroGuestSub: "🌾 Keezhe ungal District, Mann & Nilam select pannunga (illai Login pannunga)",
+      heroUserPrefix: "Vanakkam",
+      navDiary: "Diary", navDoctor: "Doctor", navFertilizer: "Uram", navChat: "Chat",
+      featSuggest: "Payir Suggestion", featDoctor: "Noi Doctor", featDiary: "Pannai Diary", featChat: "Chatbot Kelunga",
+      demoBtn: "🎯 Demo Mode",
+      diaryTitle: "📒 En Pannai Diary",
+      doctorTitle: "🩺 Payir Noi Doctor", doctorCam: "📸 Ilai Photo Edukkanum", doctorGal: "📁 Gallery Upload",
+      sympTitle: "🌿 Symptom Checker (TNAU 12 Diseases)", sympYellow: "1. Leaf yellow ah?", sympSpots: "2. Pulli irukka?", sympCrop: "Payir", sympBtn: "🩺 Check Pannunga",
+      fertTitle: "🧪 Uram Calculator (TNAU 2024)", fertCrop: "Payir", fertAcres: "Nilam (Acre)", fertDist: "District", fertBtn: "🧮 Uram & Cost Calculate", fertSplit: "Uram Cost Split",
+      chatTitle: "KisanMitra AI", chatPh: "Payir, labam, vidhaippu thethi kelunga..."
+    },
     "English": {
+      intelPill: "KisanMitra Agri-Intel Active",
+      heroGuestGreet: "Welcome to KisanMitra AI! 👋",
+      heroGuestSub: "🌾 Select your district, soil & land size below (or Login to load your saved farm)",
+      heroUserPrefix: "Welcome",
       navDiary: "Diary", navDoctor: "Doctor", navFertilizer: "Fertilizer", navChat: "Chat",
       featSuggest: "Get Crop Suggestion", featDoctor: "Disease Doctor", featDiary: "My Farm Diary", featChat: "Ask Chatbot",
-      demoBtn: "🎯 Demo Mode - For Judges",
+      demoBtn: "🎯 Demo Mode",
       diaryTitle: "📒 My Farm Diary",
       doctorTitle: "🩺 Disease Doctor", doctorCam: "📸 Take Photo of Leaf", doctorGal: "📁 Upload from Gallery",
       sympTitle: "🌿 Symptom Checker (TNAU 12-Disease Guide)", sympYellow: "1. Is leaf yellow?", sympSpots: "2. Are there spots on leaf?", sympCrop: "Crop", sympBtn: "🩺 Check Symptoms",
@@ -155,6 +175,10 @@
       chatTitle: "KisanMitra AI", chatPh: "Ask about crops, profit, sowing date..."
     },
     "हिन्दी": {
+      intelPill: "किसान मित्र एग्री-इंटेल सक्रिय",
+      heroGuestGreet: "किसान मित्र AI में आपका स्वागत है! 👋",
+      heroGuestSub: "🌾 नीचे अपना ज़िला, मिट्टी और भूमि चुनें (या लॉगिन करें)",
+      heroUserPrefix: "नमस्ते",
       navDiary: "डायरी", navDoctor: "डॉक्टर", navFertilizer: "उर्वरक", navChat: "चैट",
       featSuggest: "फसल सुझाव लें", featDoctor: "रोग डॉक्टर", featDiary: "मेरी खेती डायरी", featChat: "चैटबॉट से पूछें",
       demoBtn: "🎯 डेमो मोड",
@@ -165,6 +189,10 @@
       chatTitle: "किसान मित्र AI", chatPh: "फसल, लाभ, बुवाई की तारीख पूछें..."
     },
     "తెలుగు": {
+      intelPill: "కిసాన్ మిత్ర అగ్రి-ఇంటెల్ యాక్టివ్",
+      heroGuestGreet: "కిసాన్ మిత్ర AI కు స్వాగతం! 👋",
+      heroGuestSub: "🌾 క్రింద మీ జిల్లా, నేల & భూమిని ఎంచుకోండి (లేదా లాగిన్ చేయండి)",
+      heroUserPrefix: "నమస్కారం",
       navDiary: "డైరీ", navDoctor: "డాక్టర్", navFertilizer: "ఎరువు", navChat: "చాట్",
       featSuggest: "పంట సూచన", featDoctor: "వ్యాధి డాక్టర్", featDiary: "నా పొలం డైరీ", featChat: "చాట్‌బాట్‌ను అడగండి",
       demoBtn: "🎯 డెమో మోడ్",
@@ -175,6 +203,10 @@
       chatTitle: "కిసాన్ మిత్ర AI", chatPh: "పంటలు, లాభం, విత్తే తేదీ అడగండి..."
     },
     "മലയാളം": {
+      intelPill: "കിസാൻ മിത്ര അഗ്രി-ഇന്റൽ സജീവം",
+      heroGuestGreet: "കിസാൻ മിത്ര AI-ലേക്ക് സ്വാഗതം! 👋",
+      heroGuestSub: "🌾 താഴെ ജില്ല, മണ്ണ്, ഭൂമി എന്നിവ തിരഞ്ഞെടുക്കുക (അല്ലെങ്കിൽ ലോഗിൻ ചെയ്യുക)",
+      heroUserPrefix: "നമസ്കാരം",
       navDiary: "ഡയറി", navDoctor: "ഡോക്ടർ", navFertilizer: "വളം", navChat: "ചാറ്റ്",
       featSuggest: "വിള നിർദ്ദേശം", featDoctor: "രോഗ ഡോക്ടർ", featDiary: "എന്റെ കൃഷി ഡയറി", featChat: "ചാറ്റ്ബോട്ടിനോട് ചോദിക്കുക",
       demoBtn: "🎯 ഡെമോ മോഡ്",
@@ -185,6 +217,10 @@
       chatTitle: "കിസാൻ മിത്ര AI", chatPh: "വിളകൾ, ലാഭം, വിതയ്ക്കുന്ന തീയതി ചോദിക്കുക..."
     },
     "ಕನ್ನಡ": {
+      intelPill: "ಕಿಸಾನ್ ಮಿತ್ರ ಅಗ್ರಿ-ಇಂಟೆಲ್ ಸಕ್ರಿಯ",
+      heroGuestGreet: "ಕಿಸಾನ್ ಮಿತ್ರ AI ಗೆ ಸ್ವಾಗತ! 👋",
+      heroGuestSub: "🌾 ಕೆಳಗೆ ನಿಮ್ಮ ಜಿಲ್ಲೆ, ಮಣ್ಣು ಮತ್ತು ಭೂಮಿ ಆಯ್ಕೆಮಾಡಿ (ಅಥವಾ ಲಾಗಿನ್ ಮಾಡಿ)",
+      heroUserPrefix: "ನಮಸ್ಕಾರ",
       navDiary: "ಡೈರಿ", navDoctor: "ಡಾಕ್ಟರ್", navFertilizer: "ಗೊಬ್ಬರ", navChat: "ಚಾಟ್",
       featSuggest: "ಬೆಳೆ ಸಲಹೆ", featDoctor: "ರೋಗ ಡಾಕ್ಟರ್", featDiary: "ನನ್ನ ಕೃಷಿ ಡೈರಿ", featChat: "ಚಾಟ್‌ಬಾಟ್ ಕೇಳಿ",
       demoBtn: "🎯 ಡೆಮೋ ಮೋಡ್",
@@ -199,6 +235,27 @@
   function applyExtraLang(lang) {
     const t = EXTRA_LANG[lang] || EXTRA_LANG["English"];
     const set = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+    set("c2-intel-pill-text", t.intelPill);
+
+    const greetEl = document.getElementById("c2-hero-greeting");
+    const farmEl = document.getElementById("c2-hero-farm");
+    if (greetEl) {
+      if (greetEl.dataset.loggedIn === "1" && greetEl.dataset.baseName) {
+        greetEl.textContent = `${t.heroUserPrefix} ${greetEl.dataset.baseName}! 👋`;
+      } else {
+        greetEl.textContent = t.heroGuestGreet;
+      }
+    }
+    if (farmEl && farmEl.dataset.loggedIn !== "1") {
+      farmEl.textContent = t.heroGuestSub;
+    }
+
+    // Sync yellow quick-language pill active state
+    const pillTarget = lang === "தமிழ்" ? "Tamil" : (lang === "Tanglish" ? "Tanglish" : (lang === "English" ? "English" : ""));
+    document.querySelectorAll(".lang-pill-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.qlang === pillTarget);
+    });
+
     set("nav-diary-label", t.navDiary);
     set("nav-doctor-label", t.navDoctor);
     set("nav-fertilizer-label", t.navFertilizer);
