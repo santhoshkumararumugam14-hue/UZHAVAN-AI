@@ -388,7 +388,7 @@ def download_pdf():
     pdf.set_text_color(255, 255, 255)
     pdf.set_font("Helvetica", "B", 20)
     pdf.set_xy(12, 8)
-    pdf.cell(0, 8, "Uzhavan AI - Crop & Harvest Plan", ln=True)
+    pdf.cell(0, 8, "KisanMitra AI - Crop & Harvest Plan", ln=True)
     pdf.set_font("Helvetica", "", 10)
     pdf.set_x(12)
     pdf.cell(0, 6, safe_txt(f"Smart Farming for Every Farmer in India  |  Generated: {datetime.now().strftime('%d/%m/%Y %H:%M IST')}"), ln=True)
@@ -445,7 +445,7 @@ def download_pdf():
     pdf.ln(4)
     pdf.set_font("Helvetica", "I", 9)
     pdf.set_text_color(100, 100, 100)
-    pdf.multi_cell(0, 5, safe_txt("Disclaimer: Profit estimates use verified CACP MSP / historical reference prices and ICAR crop calendars. Actual market prices and yields may vary. © 2026 Uzhavan AI"))
+    pdf.multi_cell(0, 5, safe_txt("Disclaimer: Profit estimates use verified CACP MSP / historical reference prices and ICAR crop calendars. Actual market prices and yields may vary. © 2026 KisanMitra AI"))
 
     pdf_bytes = bytes(pdf.output())
     return send_file(

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Uzhavan AI — script.js
+   KisanMitra AI — script.js
    Full multilingual system, district search, form logic, voice input,
    splash screen, bottom navigation, history management.
    ========================================================================== */
@@ -7,14 +7,14 @@
 // ====================== TRANSLATIONS ======================
 const T = {
   "தமிழ்": {
-    brandTitle: "உழவன் AI",
+    brandTitle: "உழவன் நண்பன்",
     brandSub: "ஸ்மார்ட் பயிர் பரிந்துரை",
     heroBadge: "🌾 இந்திய விவசாயிகளுக்காக உருவாக்கப்பட்டது",
     heroTitle: "சிறப்பாக விளைவிங்க. நல்லா சம்பாதிங்க.",
     heroDesc: "உங்க நிலம், பருவம், தண்ணீர் வசதி, பட்ஜெட்டுக்கு ஏத்த சரியான பயிரை கண்டுபிடிங்க.",
     heroCta: "பயிர் பரிந்துரை பெறுங்கள் 🌾",
     freeBadge: "100% இலவசம்",
-    featTitle: "உழவன் AI எப்படி உதவுகிறது",
+    featTitle: "உழவன் நண்பன் எப்படி உதவுகிறது",
     feat1Title: "சரியான பயிர் தேர்வு",
     feat1Desc: "உங்க மண், ஈரப்பதம், காலநிலைக்கு பொருத்தமான பயிர்களை கண்டுபிடிங்க.",
     feat2Title: "லாபக் கணக்கு",
@@ -97,9 +97,9 @@ const T = {
     historyEmpty: "இதுவரை எந்த பயிர் பரிந்துரையும் கோரப்படவில்லை.",
     historyEmptyDesc: "நீங்கள் பயிர் பரிந்துரை பெற்ற பிறகு, உங்கள் தேடல்கள் இங்கே தோன்றும்.",
     retryBtn: "மீண்டும் முயற்சிக்கவும்",
-    footerBrand: "உழவன் AI",
+    footerBrand: "உழவன் நண்பன்",
     footerSub: "இந்தியாவின் ஒவ்வொரு விவசாயிக்கும் நவீன வேளாண்மை",
-    footerCopy: "© 2026 உழவன் AI",
+    footerCopy: "© 2026 உழவன் நண்பன்",
     navLogin: "🔑 உள்நுழை",
     authLoginBadge: "கடவுச்சொல் உள்நுழைவு",
     authLoginTitle: "விவசாயி உள்நுழைவு",
@@ -124,14 +124,14 @@ const T = {
     voiceListening: "கேட்கிறது..."
   },
   "English": {
-    brandTitle: "Uzhavan AI",
+    brandTitle: "KisanMitra AI",
     brandSub: "Smart Crop Recommendation",
     heroBadge: "🌾 Built for Every Farmer in India",
     heroTitle: "Grow Smarter. Earn Better.",
     heroDesc: "Find the right crop for your land, season, water availability, and budget.",
     heroCta: "Get Crop Recommendation 🌾",
     freeBadge: "100% Free",
-    featTitle: "How Uzhavan AI Helps You",
+    featTitle: "How KisanMitra AI Helps You",
     feat1Title: "Smart Crop Match",
     feat1Desc: "Find crops suited to your soil type, moisture level, and local climate.",
     feat2Title: "Profit Estimate",
@@ -214,9 +214,9 @@ const T = {
     historyEmpty: "No crop recommendations requested yet.",
     historyEmptyDesc: "After you get a crop recommendation, your queries will appear here.",
     retryBtn: "Retry",
-    footerBrand: "Uzhavan AI",
+    footerBrand: "KisanMitra AI",
     footerSub: "Smart Farming for Every Farmer in India",
-    footerCopy: "© 2026 Uzhavan AI",
+    footerCopy: "© 2026 KisanMitra AI",
     navLogin: "🔑 Login",
     authLoginBadge: "PASSWORD LOGIN",
     authLoginTitle: "Farmer Login",
@@ -232,7 +232,7 @@ const T = {
     btnLoginSubmit: "Login",
     btnSignupSubmit: "Create Account",
     btnLogout: "Logout",
-    authNoAcct: "New to Uzhavan AI?",
+    authNoAcct: "New to KisanMitra AI?",
     authGotoSignup: "Create Account",
     authHasAcct: "Already have an account?",
     authGotoLogin: "Login",
