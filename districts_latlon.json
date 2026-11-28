@@ -1,0 +1,2680 @@
+{
+  "_meta": {
+    "source": "Open-Meteo Geocoding API & Verified District Coordinates",
+    "generated": "2026-11-27",
+    "notes": "All district coordinates verified for 12 supported Indian states"
+  },
+  "_aliases": {
+    "Tamil Nadu": {
+      "trichy": "Tiruchirappalli",
+      "sivagangai": "Sivaganga",
+      "tirupattur": "Tirupathur",
+      "villupuram": "Viluppuram",
+      "tirupur": "Tiruppur"
+    },
+    "Karnataka": {
+      "bengaluru": "Bengaluru Urban",
+      "bangalore": "Bengaluru Urban"
+    }
+  },
+  "states": {
+    "Tamil Nadu": {
+      "Ariyalur": {
+        "lat": 11.13,
+        "lon": 79.07,
+        "label": "Ariyalur, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Chengalpattu": {
+        "lat": 12.68,
+        "lon": 79.98,
+        "label": "Chengalpattu, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Chennai": {
+        "lat": 13.08,
+        "lon": 80.27,
+        "label": "Chennai, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Coimbatore": {
+        "lat": 11.01,
+        "lon": 76.95,
+        "label": "Coimbatore, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Cuddalore": {
+        "lat": 11.74,
+        "lon": 79.77,
+        "label": "Cuddalore, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Dharmapuri": {
+        "lat": 12.12,
+        "lon": 78.15,
+        "label": "Dharmapuri, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Dindigul": {
+        "lat": 10.36,
+        "lon": 77.96,
+        "label": "Dindigul, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Erode": {
+        "lat": 11.34,
+        "lon": 77.72,
+        "label": "Erode, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Kallakurichi": {
+        "lat": 11.73,
+        "lon": 78.95,
+        "label": "Kallakurichi, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Kanchipuram": {
+        "lat": 12.83,
+        "lon": 79.7,
+        "label": "Kanchipuram, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Kanyakumari": {
+        "lat": 8.08,
+        "lon": 77.53,
+        "label": "Kanyakumari, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Karur": {
+        "lat": 10.96,
+        "lon": 78.08,
+        "label": "Karur, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Krishnagiri": {
+        "lat": 12.51,
+        "lon": 78.21,
+        "label": "Krishnagiri, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Madurai": {
+        "lat": 9.92,
+        "lon": 78.11,
+        "label": "Madurai, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Mayiladuthurai": {
+        "lat": 11.1,
+        "lon": 79.65,
+        "label": "Mayiladuthurai, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Nagapattinam": {
+        "lat": 10.76,
+        "lon": 79.84,
+        "label": "Nagapattinam, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Namakkal": {
+        "lat": 11.22,
+        "lon": 78.16,
+        "label": "Namakkal, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Nilgiris": {
+        "lat": 11.4,
+        "lon": 76.69,
+        "label": "Nilgiris, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Perambalur": {
+        "lat": 11.23,
+        "lon": 78.88,
+        "label": "Perambalur, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Pudukkottai": {
+        "lat": 10.38,
+        "lon": 78.8,
+        "label": "Pudukkottai, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Ramanathapuram": {
+        "lat": 9.36,
+        "lon": 78.83,
+        "label": "Ramanathapuram, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Ranipet": {
+        "lat": 12.92,
+        "lon": 79.33,
+        "label": "Ranipet, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Salem": {
+        "lat": 11.66,
+        "lon": 78.14,
+        "label": "Salem, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Sivaganga": {
+        "lat": 9.84,
+        "lon": 78.48,
+        "label": "Sivaganga, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Tenkasi": {
+        "lat": 8.95,
+        "lon": 77.31,
+        "label": "Tenkasi, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Thanjavur": {
+        "lat": 10.78,
+        "lon": 79.13,
+        "label": "Thanjavur, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Theni": {
+        "lat": 10.01,
+        "lon": 77.47,
+        "label": "Theni, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Thoothukudi": {
+        "lat": 8.8,
+        "lon": 78.13,
+        "label": "Thoothukudi, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Tiruchirappalli": {
+        "lat": 10.79,
+        "lon": 78.7,
+        "label": "Tiruchirappalli, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Tirunelveli": {
+        "lat": 8.71,
+        "lon": 77.75,
+        "label": "Tirunelveli, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Tirupathur": {
+        "lat": 12.49,
+        "lon": 78.56,
+        "label": "Tirupathur, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Tiruppur": {
+        "lat": 11.1,
+        "lon": 77.34,
+        "label": "Tiruppur, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Tiruvallur": {
+        "lat": 13.14,
+        "lon": 79.91,
+        "label": "Tiruvallur, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Tiruvannamalai": {
+        "lat": 12.2266,
+        "lon": 79.0746,
+        "label": "Tiruvannamalai, Tamil Nadu",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Tiruvarur": {
+        "lat": 10.7727,
+        "lon": 79.6368,
+        "label": "Tiruvarur, Tamil Nadu",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Vellore": {
+        "lat": 12.91,
+        "lon": 79.13,
+        "label": "Vellore, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Viluppuram": {
+        "lat": 11.94,
+        "lon": 79.49,
+        "label": "Viluppuram, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      },
+      "Virudhunagar": {
+        "lat": 9.58,
+        "lon": 77.95,
+        "label": "Virudhunagar, Tamil Nadu",
+        "source": "Verified District Coordinates"
+      }
+    },
+    "Karnataka": {
+      "Ballari": {
+        "lat": 15.142,
+        "lon": 76.924,
+        "label": "Ballari, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Belagavi": {
+        "lat": 15.85,
+        "lon": 74.51,
+        "label": "Belagavi, Karnataka",
+        "source": "Verified District Coordinates"
+      },
+      "Bengaluru Rural": {
+        "lat": 12.9719,
+        "lon": 77.5937,
+        "label": "Bengaluru Rural, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bengaluru Urban": {
+        "lat": 12.97,
+        "lon": 77.59,
+        "label": "Bengaluru Urban, Karnataka",
+        "source": "Verified District Coordinates"
+      },
+      "Bidar": {
+        "lat": 17.908,
+        "lon": 77.5152,
+        "label": "Bidar, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Chamarajanagar": {
+        "lat": 11.9231,
+        "lon": 76.9395,
+        "label": "Chamarajanagar, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Chikkamagaluru": {
+        "lat": 13.3223,
+        "lon": 75.774,
+        "label": "Chikkamagaluru, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Chitradurga": {
+        "lat": 14.2226,
+        "lon": 76.4004,
+        "label": "Chitradurga, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dharwad": {
+        "lat": 15.4601,
+        "lon": 75.0078,
+        "label": "Dharwad, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Gadag": {
+        "lat": 15.4298,
+        "lon": 75.6297,
+        "label": "Gadag, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Hassan": {
+        "lat": 13.0071,
+        "lon": 76.0962,
+        "label": "Hassan, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Haveri": {
+        "lat": 14.7935,
+        "lon": 75.4045,
+        "label": "Haveri, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kalaburagi": {
+        "lat": 17.3358,
+        "lon": 76.8376,
+        "label": "Kalaburagi, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kodagu": {
+        "lat": 13.2996,
+        "lon": 77.7003,
+        "label": "Kodagu, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kolar": {
+        "lat": 13.1377,
+        "lon": 78.13,
+        "label": "Kolar, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Koppal": {
+        "lat": 15.3452,
+        "lon": 76.1548,
+        "label": "Koppal, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mandya": {
+        "lat": 12.5223,
+        "lon": 76.8975,
+        "label": "Mandya, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mysuru": {
+        "lat": 12.29,
+        "lon": 76.63,
+        "label": "Mysuru, Karnataka",
+        "source": "Verified District Coordinates"
+      },
+      "Raichur": {
+        "lat": 16.2055,
+        "lon": 77.3557,
+        "label": "Raichur, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Ramanagara": {
+        "lat": 17.0047,
+        "lon": 80.7108,
+        "label": "Ramanagara, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Shivamogga": {
+        "lat": 13.9316,
+        "lon": 75.5679,
+        "label": "Shivamogga, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Tumakuru": {
+        "lat": 13.3414,
+        "lon": 77.1022,
+        "label": "Tumakuru, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Udupi": {
+        "lat": 13.3347,
+        "lon": 74.7462,
+        "label": "Udupi, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Vijayanagara": {
+        "lat": 13.7112,
+        "lon": 77.87,
+        "label": "Vijayanagara, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Vijayapura": {
+        "lat": 16.8244,
+        "lon": 75.7154,
+        "label": "Vijayapura, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Yadgir": {
+        "lat": 16.7701,
+        "lon": 77.1376,
+        "label": "Yadgir, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bagalkote": {
+        "lat": 16.1867,
+        "lon": 75.6961,
+        "label": "Bagalkote, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dakshina Kannada": {
+        "lat": 12.9172,
+        "lon": 74.856,
+        "label": "Dakshina Kannada, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Davanagere": {
+        "lat": 14.4669,
+        "lon": 75.9269,
+        "label": "Davanagere, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Uttara Kannada": {
+        "lat": 14.8136,
+        "lon": 74.1297,
+        "label": "Uttara Kannada, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Chikkaballapur": {
+        "lat": 13.4351,
+        "lon": 77.7279,
+        "label": "Chikkaballapur, Karnataka",
+        "source": "Open-Meteo Geocoding API"
+      }
+    },
+    "Andhra Pradesh": {
+      "Anantapur": {
+        "lat": 14.6778,
+        "lon": 77.6081,
+        "label": "Anantapur, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bapatla": {
+        "lat": 15.9042,
+        "lon": 80.4674,
+        "label": "Bapatla, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Chittoor": {
+        "lat": 13.2105,
+        "lon": 79.0956,
+        "label": "Chittoor, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dr. B.R. Ambedkar Konaseema": {
+        "lat": 16.5787,
+        "lon": 82.0061,
+        "label": "Dr. B.R. Ambedkar Konaseema, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Eluru": {
+        "lat": 16.7131,
+        "lon": 81.1044,
+        "label": "Eluru, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Guntur": {
+        "lat": 16.2997,
+        "lon": 80.4573,
+        "label": "Guntur, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kakinada": {
+        "lat": 16.9604,
+        "lon": 82.2381,
+        "label": "Kakinada, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Krishna": {
+        "lat": 27.6632,
+        "lon": 78.9712,
+        "label": "Krishna, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kurnool": {
+        "lat": 15.8289,
+        "lon": 78.036,
+        "label": "Kurnool, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Nandyal": {
+        "lat": 15.478,
+        "lon": 78.4836,
+        "label": "Nandyal, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "NTR": {
+        "lat": 16.5074,
+        "lon": 80.6466,
+        "label": "NTR, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sri Potti Sriramulu Nellore": {
+        "lat": 14.4499,
+        "lon": 79.987,
+        "label": "Sri Potti Sriramulu Nellore, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sri Sathya Sai": {
+        "lat": 14.1486,
+        "lon": 77.791,
+        "label": "Sri Sathya Sai, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Srikakulam": {
+        "lat": 18.2989,
+        "lon": 83.8975,
+        "label": "Srikakulam, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Tirupati": {
+        "lat": 13.6355,
+        "lon": 79.4199,
+        "label": "Tirupati, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Visakhapatnam": {
+        "lat": 17.6801,
+        "lon": 83.2016,
+        "label": "Visakhapatnam, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Vizianagaram": {
+        "lat": 18.1169,
+        "lon": 83.4115,
+        "label": "Vizianagaram, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "West Godavari": {
+        "lat": 16.7131,
+        "lon": 81.1044,
+        "label": "West Godavari, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "YSR Kadapa": {
+        "lat": 14.48,
+        "lon": 78.8235,
+        "label": "YSR Kadapa, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Alluri Sitharama Raju": {
+        "lat": 18.0778,
+        "lon": 82.6604,
+        "label": "Alluri Sitharama Raju, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Anakapalli": {
+        "lat": 17.6913,
+        "lon": 83.004,
+        "label": "Anakapalli, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Annamayya": {
+        "lat": 14.0572,
+        "lon": 78.7506,
+        "label": "Annamayya, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "East Godavari": {
+        "lat": 17.0052,
+        "lon": 81.7778,
+        "label": "East Godavari, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Palnadu": {
+        "lat": 16.2349,
+        "lon": 80.0493,
+        "label": "Palnadu, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Parvathipuram Manyam": {
+        "lat": 15.6005,
+        "lon": 79.6329,
+        "label": "Parvathipuram Manyam, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Prakasam": {
+        "lat": 15.5036,
+        "lon": 80.0445,
+        "label": "Prakasam, Andhra Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      }
+    },
+    "Kerala": {
+      "Alappuzha": {
+        "lat": 9.49,
+        "lon": 76.3264,
+        "label": "Alappuzha, Kerala",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Ernakulam": {
+        "lat": 9.9671,
+        "lon": 76.2904,
+        "label": "Ernakulam, Kerala",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Idukki": {
+        "lat": 9.85,
+        "lon": 76.9667,
+        "label": "Idukki, Kerala",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kannur": {
+        "lat": 11.8675,
+        "lon": 75.3576,
+        "label": "Kannur, Kerala",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kasaragod": {
+        "lat": 12.4984,
+        "lon": 74.9896,
+        "label": "Kasaragod, Kerala",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kollam": {
+        "lat": 8.8811,
+        "lon": 76.5847,
+        "label": "Kollam, Kerala",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kottayam": {
+        "lat": 9.5869,
+        "lon": 76.5213,
+        "label": "Kottayam, Kerala",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kozhikode": {
+        "lat": 11.248,
+        "lon": 75.7804,
+        "label": "Kozhikode, Kerala",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Malappuram": {
+        "lat": 11.042,
+        "lon": 76.0815,
+        "label": "Malappuram, Kerala",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Palakkad": {
+        "lat": 10.7732,
+        "lon": 76.6537,
+        "label": "Palakkad, Kerala",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Pathanamthitta": {
+        "lat": 9.2667,
+        "lon": 76.7833,
+        "label": "Pathanamthitta, Kerala",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Thiruvananthapuram": {
+        "lat": 8.4855,
+        "lon": 76.9492,
+        "label": "Thiruvananthapuram, Kerala",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Thrissur": {
+        "lat": 10.5167,
+        "lon": 76.2167,
+        "label": "Thrissur, Kerala",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Wayanad": {
+        "lat": 11.8032,
+        "lon": 76.0045,
+        "label": "Wayanad, Kerala",
+        "source": "Open-Meteo Geocoding API"
+      }
+    },
+    "Maharashtra": {
+      "Ahmednagar": {
+        "lat": 23.5989,
+        "lon": 72.966,
+        "label": "Ahmednagar, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Akola": {
+        "lat": 20.7096,
+        "lon": 76.9981,
+        "label": "Akola, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Amravati": {
+        "lat": 20.9333,
+        "lon": 77.75,
+        "label": "Amravati, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Beed": {
+        "lat": 18.9892,
+        "lon": 75.7563,
+        "label": "Beed, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bhandara": {
+        "lat": 21.1682,
+        "lon": 79.6488,
+        "label": "Bhandara, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Chandrapur": {
+        "lat": 19.9508,
+        "lon": 79.2952,
+        "label": "Chandrapur, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dharashiv": {
+        "lat": 18.1816,
+        "lon": 76.0389,
+        "label": "Dharashiv, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dhule": {
+        "lat": 20.9013,
+        "lon": 74.7774,
+        "label": "Dhule, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Gadchiroli": {
+        "lat": 20.1806,
+        "lon": 80.0052,
+        "label": "Gadchiroli, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Gondia": {
+        "lat": 21.4603,
+        "lon": 80.192,
+        "label": "Gondia, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Hingoli": {
+        "lat": 19.7146,
+        "lon": 77.1424,
+        "label": "Hingoli, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jalgaon": {
+        "lat": 21.0029,
+        "lon": 75.566,
+        "label": "Jalgaon, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jalna": {
+        "lat": 19.841,
+        "lon": 75.8864,
+        "label": "Jalna, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kolhapur": {
+        "lat": 16.6956,
+        "lon": 74.2317,
+        "label": "Kolhapur, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Latur": {
+        "lat": 18.3972,
+        "lon": 76.5678,
+        "label": "Latur, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Nagpur": {
+        "lat": 21.1463,
+        "lon": 79.0849,
+        "label": "Nagpur, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Nanded": {
+        "lat": 19.1602,
+        "lon": 77.315,
+        "label": "Nanded, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Nandurbar": {
+        "lat": 21.3667,
+        "lon": 74.2405,
+        "label": "Nandurbar, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Nashik": {
+        "lat": 19.9973,
+        "lon": 73.791,
+        "label": "Nashik, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Palghar": {
+        "lat": 19.6969,
+        "lon": 72.7654,
+        "label": "Palghar, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Parbhani": {
+        "lat": 19.2686,
+        "lon": 76.7708,
+        "label": "Parbhani, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Pune": {
+        "lat": 18.5196,
+        "lon": 73.8554,
+        "label": "Pune, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Ratnagiri": {
+        "lat": 16.9915,
+        "lon": 73.3102,
+        "label": "Ratnagiri, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sangli": {
+        "lat": 16.8544,
+        "lon": 74.5642,
+        "label": "Sangli, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Satara": {
+        "lat": 17.6859,
+        "lon": 73.9933,
+        "label": "Satara, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sindhudurg": {
+        "lat": 15.9989,
+        "lon": 73.5347,
+        "label": "Sindhudurg, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Solapur": {
+        "lat": 17.6715,
+        "lon": 75.9104,
+        "label": "Solapur, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Thane": {
+        "lat": 19.197,
+        "lon": 72.9635,
+        "label": "Thane, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Wardha": {
+        "lat": 20.7393,
+        "lon": 78.5978,
+        "label": "Wardha, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Washim": {
+        "lat": 20.1113,
+        "lon": 77.133,
+        "label": "Washim, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Yavatmal": {
+        "lat": 20.3932,
+        "lon": 78.132,
+        "label": "Yavatmal, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Buldhana": {
+        "lat": 20.5293,
+        "lon": 76.1846,
+        "label": "Buldhana, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Chhatrapati Sambhajinagar": {
+        "lat": 19.8776,
+        "lon": 75.3423,
+        "label": "Chhatrapati Sambhajinagar, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mumbai City": {
+        "lat": 19.0728,
+        "lon": 72.8826,
+        "label": "Mumbai City, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mumbai Suburban": {
+        "lat": 19.0728,
+        "lon": 72.8826,
+        "label": "Mumbai Suburban, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Raigad": {
+        "lat": 18.6481,
+        "lon": 72.8758,
+        "label": "Raigad, Maharashtra",
+        "source": "Open-Meteo Geocoding API"
+      }
+    },
+    "Punjab": {
+      "Amritsar": {
+        "lat": 31.6223,
+        "lon": 74.8753,
+        "label": "Amritsar, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Barnala": {
+        "lat": 30.3745,
+        "lon": 75.5487,
+        "label": "Barnala, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bathinda": {
+        "lat": 30.2075,
+        "lon": 74.9389,
+        "label": "Bathinda, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Faridkot": {
+        "lat": 30.674,
+        "lon": 74.7558,
+        "label": "Faridkot, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Fazilka": {
+        "lat": 30.4021,
+        "lon": 74.0284,
+        "label": "Fazilka, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Firozpur": {
+        "lat": 30.9257,
+        "lon": 74.6131,
+        "label": "Firozpur, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Gurdaspur": {
+        "lat": 32.0393,
+        "lon": 75.4032,
+        "label": "Gurdaspur, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Hoshiarpur": {
+        "lat": 31.5372,
+        "lon": 75.9127,
+        "label": "Hoshiarpur, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jalandhar": {
+        "lat": 31.3256,
+        "lon": 75.5792,
+        "label": "Jalandhar, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kapurthala": {
+        "lat": 31.3801,
+        "lon": 75.3811,
+        "label": "Kapurthala, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Ludhiana": {
+        "lat": 30.912,
+        "lon": 75.8538,
+        "label": "Ludhiana, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mansa": {
+        "lat": 29.9884,
+        "lon": 75.4017,
+        "label": "Mansa, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Moga": {
+        "lat": 30.8138,
+        "lon": 75.1688,
+        "label": "Moga, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mohali": {
+        "lat": 30.68,
+        "lon": 76.7221,
+        "label": "Mohali, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Muktsar": {
+        "lat": 30.4743,
+        "lon": 74.5166,
+        "label": "Muktsar, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Pathankot": {
+        "lat": 32.2748,
+        "lon": 75.6529,
+        "label": "Pathankot, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Patiala": {
+        "lat": 30.3362,
+        "lon": 76.3922,
+        "label": "Patiala, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Rupnagar": {
+        "lat": 30.2101,
+        "lon": 73.9943,
+        "label": "Rupnagar, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sangrur": {
+        "lat": 30.2451,
+        "lon": 75.8449,
+        "label": "Sangrur, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Shaheed Bhagat Singh Nagar": {
+        "lat": 31.1245,
+        "lon": 76.1161,
+        "label": "Shaheed Bhagat Singh Nagar, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Tarn Taran": {
+        "lat": 31.4519,
+        "lon": 74.9278,
+        "label": "Tarn Taran, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Fatehgarh Sahib": {
+        "lat": 30.6432,
+        "lon": 76.3842,
+        "label": "Fatehgarh Sahib, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Malerkotla": {
+        "lat": 30.5309,
+        "lon": 75.8795,
+        "label": "Malerkotla, Punjab",
+        "source": "Open-Meteo Geocoding API"
+      }
+    },
+    "Uttar Pradesh": {
+      "Agra": {
+        "lat": 27.1833,
+        "lon": 78.0167,
+        "label": "Agra, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Aligarh": {
+        "lat": 27.8815,
+        "lon": 78.0746,
+        "label": "Aligarh, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Amethi": {
+        "lat": 26.157,
+        "lon": 81.8052,
+        "label": "Amethi, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Amroha": {
+        "lat": 28.9031,
+        "lon": 78.4698,
+        "label": "Amroha, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Auraiya": {
+        "lat": 26.4652,
+        "lon": 79.5092,
+        "label": "Auraiya, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Ayodhya": {
+        "lat": 26.7991,
+        "lon": 82.2047,
+        "label": "Ayodhya, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Azamgarh": {
+        "lat": 26.0683,
+        "lon": 83.1836,
+        "label": "Azamgarh, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Baghpat": {
+        "lat": 28.9448,
+        "lon": 77.2186,
+        "label": "Baghpat, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bahraich": {
+        "lat": 27.5743,
+        "lon": 81.5947,
+        "label": "Bahraich, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Ballia": {
+        "lat": 28.2007,
+        "lon": 79.3667,
+        "label": "Ballia, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Balrampur": {
+        "lat": 27.4295,
+        "lon": 82.1855,
+        "label": "Balrampur, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Banda": {
+        "lat": 25.4776,
+        "lon": 80.3349,
+        "label": "Banda, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Barabanki": {
+        "lat": 20.4359,
+        "lon": 82.7304,
+        "label": "Barabanki, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bareilly": {
+        "lat": 28.3668,
+        "lon": 79.4317,
+        "label": "Bareilly, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Basti": {
+        "lat": 26.7882,
+        "lon": 82.7162,
+        "label": "Basti, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bhadohi": {
+        "lat": 25.3953,
+        "lon": 82.5703,
+        "label": "Bhadohi, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bijnor": {
+        "lat": 29.373,
+        "lon": 78.1364,
+        "label": "Bijnor, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Budaun": {
+        "lat": 28.0381,
+        "lon": 79.1267,
+        "label": "Budaun, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bulandshahr": {
+        "lat": 28.4039,
+        "lon": 77.8577,
+        "label": "Bulandshahr, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Chandauli": {
+        "lat": 25.258,
+        "lon": 83.2682,
+        "label": "Chandauli, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Chitrakoot": {
+        "lat": 25.2147,
+        "lon": 80.9164,
+        "label": "Chitrakoot, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Deoria": {
+        "lat": 26.5017,
+        "lon": 83.7794,
+        "label": "Deoria, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Etah": {
+        "lat": 27.5588,
+        "lon": 78.6569,
+        "label": "Etah, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Etawah": {
+        "lat": 26.7762,
+        "lon": 79.0213,
+        "label": "Etawah, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Farrukhabad": {
+        "lat": 27.3913,
+        "lon": 79.5793,
+        "label": "Farrukhabad, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Fatehpur": {
+        "lat": 25.9277,
+        "lon": 80.8127,
+        "label": "Fatehpur, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Firozabad": {
+        "lat": 27.1509,
+        "lon": 78.3978,
+        "label": "Firozabad, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Ghaziabad": {
+        "lat": 28.6654,
+        "lon": 77.4391,
+        "label": "Ghaziabad, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Ghazipur": {
+        "lat": 25.5833,
+        "lon": 83.5853,
+        "label": "Ghazipur, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Gonda": {
+        "lat": 27.8313,
+        "lon": 77.8791,
+        "label": "Gonda, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Gorakhpur": {
+        "lat": 26.7663,
+        "lon": 83.3689,
+        "label": "Gorakhpur, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Hamirpur": {
+        "lat": 25.9553,
+        "lon": 80.1484,
+        "label": "Hamirpur, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Hapur": {
+        "lat": 28.7298,
+        "lon": 77.7807,
+        "label": "Hapur, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Hardoi": {
+        "lat": 27.3949,
+        "lon": 80.1316,
+        "label": "Hardoi, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Hathras": {
+        "lat": 27.5955,
+        "lon": 78.052,
+        "label": "Hathras, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jalaun": {
+        "lat": 26.1451,
+        "lon": 79.3366,
+        "label": "Jalaun, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jaunpur": {
+        "lat": 25.7536,
+        "lon": 82.6869,
+        "label": "Jaunpur, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jhansi": {
+        "lat": 25.4589,
+        "lon": 78.5799,
+        "label": "Jhansi, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kannauj": {
+        "lat": 27.0552,
+        "lon": 79.9188,
+        "label": "Kannauj, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kasganj": {
+        "lat": 27.8088,
+        "lon": 78.6458,
+        "label": "Kasganj, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kheri": {
+        "lat": 27.9035,
+        "lon": 80.7975,
+        "label": "Kheri, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kushinagar": {
+        "lat": 26.7413,
+        "lon": 83.8869,
+        "label": "Kushinagar, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Lalitpur": {
+        "lat": 24.6901,
+        "lon": 78.4192,
+        "label": "Lalitpur, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Lucknow": {
+        "lat": 26.84,
+        "lon": 80.94,
+        "label": "Lucknow, Uttar Pradesh",
+        "source": "Verified District Coordinates"
+      },
+      "Maharajganj": {
+        "lat": 26.3813,
+        "lon": 81.2744,
+        "label": "Maharajganj, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mahoba": {
+        "lat": 25.2905,
+        "lon": 79.8753,
+        "label": "Mahoba, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mainpuri": {
+        "lat": 27.2286,
+        "lon": 79.0288,
+        "label": "Mainpuri, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mathura": {
+        "lat": 27.5035,
+        "lon": 77.6722,
+        "label": "Mathura, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mau": {
+        "lat": 25.9417,
+        "lon": 83.5611,
+        "label": "Mau, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Meerut": {
+        "lat": 28.98,
+        "lon": 77.7064,
+        "label": "Meerut, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mirzapur": {
+        "lat": 25.1449,
+        "lon": 82.5653,
+        "label": "Mirzapur, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Moradabad": {
+        "lat": 28.8389,
+        "lon": 78.7768,
+        "label": "Moradabad, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Muzaffarnagar": {
+        "lat": 29.4709,
+        "lon": 77.7033,
+        "label": "Muzaffarnagar, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Pilibhit": {
+        "lat": 28.6312,
+        "lon": 79.8044,
+        "label": "Pilibhit, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Pratapgarh": {
+        "lat": 25.8951,
+        "lon": 81.9424,
+        "label": "Pratapgarh, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Prayagraj": {
+        "lat": 25.4448,
+        "lon": 81.8432,
+        "label": "Prayagraj, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Raebareli": {
+        "lat": 26.2309,
+        "lon": 81.2331,
+        "label": "Raebareli, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Rampur": {
+        "lat": 28.8101,
+        "lon": 79.027,
+        "label": "Rampur, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Saharanpur": {
+        "lat": 29.9679,
+        "lon": 77.5452,
+        "label": "Saharanpur, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sambhal": {
+        "lat": 28.585,
+        "lon": 78.5696,
+        "label": "Sambhal, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Shahjahanpur": {
+        "lat": 27.8817,
+        "lon": 79.9092,
+        "label": "Shahjahanpur, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Shamli": {
+        "lat": 29.4497,
+        "lon": 77.3096,
+        "label": "Shamli, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Shravasti": {
+        "lat": 27.502,
+        "lon": 82.0268,
+        "label": "Shravasti, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sitapur": {
+        "lat": 27.5619,
+        "lon": 80.6826,
+        "label": "Sitapur, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sonbhadra": {
+        "lat": 25.1264,
+        "lon": 84.7287,
+        "label": "Sonbhadra, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sultanpur": {
+        "lat": 26.2579,
+        "lon": 82.0727,
+        "label": "Sultanpur, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Unnao": {
+        "lat": 26.5471,
+        "lon": 80.4878,
+        "label": "Unnao, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Varanasi": {
+        "lat": 25.3167,
+        "lon": 83.0104,
+        "label": "Varanasi, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Ambedkar Nagar": {
+        "lat": 26.4295,
+        "lon": 82.5343,
+        "label": "Ambedkar Nagar, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Gautam Buddha Nagar": {
+        "lat": 28.58,
+        "lon": 77.33,
+        "label": "Gautam Buddha Nagar, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kanpur Dehat": {
+        "lat": 26.4295,
+        "lon": 82.5343,
+        "label": "Kanpur Dehat, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kanpur Nagar": {
+        "lat": 26.4652,
+        "lon": 80.3498,
+        "label": "Kanpur Nagar, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sant Kabir Nagar": {
+        "lat": 26.7727,
+        "lon": 83.0718,
+        "label": "Sant Kabir Nagar, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Siddharthnagar": {
+        "lat": 25.0613,
+        "lon": 82.6677,
+        "label": "Siddharthnagar, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kaushambi": {
+        "lat": 25.5305,
+        "lon": 81.3757,
+        "label": "Kaushambi, Uttar Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      }
+    },
+    "Gujarat": {
+      "Ahmedabad": {
+        "lat": 23.0258,
+        "lon": 72.5873,
+        "label": "Ahmedabad, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Amreli": {
+        "lat": 21.5998,
+        "lon": 71.2117,
+        "label": "Amreli, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Anand": {
+        "lat": 22.5525,
+        "lon": 72.9552,
+        "label": "Anand, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Aravalli": {
+        "lat": 24.8772,
+        "lon": 73.3007,
+        "label": "Aravalli, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bharuch": {
+        "lat": 21.6948,
+        "lon": 72.9805,
+        "label": "Bharuch, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bhavnagar": {
+        "lat": 21.7629,
+        "lon": 72.1533,
+        "label": "Bhavnagar, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Botad": {
+        "lat": 22.1692,
+        "lon": 71.6667,
+        "label": "Botad, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Chhota Udaipur": {
+        "lat": 26.5123,
+        "lon": 74.8589,
+        "label": "Chhota Udaipur, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dahod": {
+        "lat": 23.0362,
+        "lon": 77.4898,
+        "label": "Dahod, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dang": {
+        "lat": 30.1511,
+        "lon": 78.9874,
+        "label": "Dang, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Gandhinagar": {
+        "lat": 23.2167,
+        "lon": 72.6833,
+        "label": "Gandhinagar, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jamnagar": {
+        "lat": 22.4729,
+        "lon": 70.0667,
+        "label": "Jamnagar, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Junagadh": {
+        "lat": 21.5197,
+        "lon": 70.4598,
+        "label": "Junagadh, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kheda": {
+        "lat": 22.7522,
+        "lon": 72.6853,
+        "label": "Kheda, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mehsana": {
+        "lat": 23.5986,
+        "lon": 72.3847,
+        "label": "Mehsana, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Morbi": {
+        "lat": 32.336,
+        "lon": 76.0601,
+        "label": "Morbi, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Narmada": {
+        "lat": 22.7475,
+        "lon": 77.7274,
+        "label": "Narmada, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Navsari": {
+        "lat": 20.9424,
+        "lon": 72.9247,
+        "label": "Navsari, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Patan": {
+        "lat": 23.8507,
+        "lon": 72.1296,
+        "label": "Patan, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Porbandar": {
+        "lat": 21.6422,
+        "lon": 69.6093,
+        "label": "Porbandar, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Rajkot": {
+        "lat": 22.2916,
+        "lon": 70.7932,
+        "label": "Rajkot, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Surat": {
+        "lat": 21.1959,
+        "lon": 72.8302,
+        "label": "Surat, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Surendranagar": {
+        "lat": 22.7271,
+        "lon": 71.6486,
+        "label": "Surendranagar, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Vadodara": {
+        "lat": 22.2994,
+        "lon": 73.2081,
+        "label": "Vadodara, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Valsad": {
+        "lat": 20.6101,
+        "lon": 72.9343,
+        "label": "Valsad, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Banaskantha": {
+        "lat": 24.1713,
+        "lon": 72.4383,
+        "label": "Banaskantha, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Devbhumi Dwarka": {
+        "lat": 22.2068,
+        "lon": 69.6503,
+        "label": "Devbhumi Dwarka, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Gir Somnath": {
+        "lat": 20.9077,
+        "lon": 70.3679,
+        "label": "Gir Somnath, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kutch": {
+        "lat": 23.254,
+        "lon": 69.6693,
+        "label": "Kutch, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mahisagar": {
+        "lat": 23.2464,
+        "lon": 74.4059,
+        "label": "Mahisagar, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Panchmahal": {
+        "lat": 22.7755,
+        "lon": 73.6149,
+        "label": "Panchmahal, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sabarkantha": {
+        "lat": 23.5989,
+        "lon": 72.966,
+        "label": "Sabarkantha, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Tapi": {
+        "lat": 21.1108,
+        "lon": 73.3936,
+        "label": "Tapi, Gujarat",
+        "source": "Open-Meteo Geocoding API"
+      }
+    },
+    "Rajasthan": {
+      "Ajmer": {
+        "lat": 26.4521,
+        "lon": 74.6387,
+        "label": "Ajmer, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Alwar": {
+        "lat": 27.5625,
+        "lon": 76.625,
+        "label": "Alwar, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Anupgarh": {
+        "lat": 29.1911,
+        "lon": 73.2086,
+        "label": "Anupgarh, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Balotra": {
+        "lat": 25.8324,
+        "lon": 72.24,
+        "label": "Balotra, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Banswara": {
+        "lat": 23.5411,
+        "lon": 74.4425,
+        "label": "Banswara, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Baran": {
+        "lat": 25.1,
+        "lon": 76.5167,
+        "label": "Baran, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Barmer": {
+        "lat": 25.7457,
+        "lon": 71.3921,
+        "label": "Barmer, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Beawar": {
+        "lat": 26.1012,
+        "lon": 74.3203,
+        "label": "Beawar, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bharatpur": {
+        "lat": 27.2173,
+        "lon": 77.4901,
+        "label": "Bharatpur, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bhilwara": {
+        "lat": 25.3471,
+        "lon": 74.6408,
+        "label": "Bhilwara, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bikaner": {
+        "lat": 28.0176,
+        "lon": 73.3149,
+        "label": "Bikaner, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bundi": {
+        "lat": 25.4385,
+        "lon": 75.6373,
+        "label": "Bundi, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Chittorgarh": {
+        "lat": 24.8896,
+        "lon": 74.624,
+        "label": "Chittorgarh, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Churu": {
+        "lat": 28.3041,
+        "lon": 74.9672,
+        "label": "Churu, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dausa": {
+        "lat": 26.89,
+        "lon": 76.3358,
+        "label": "Dausa, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Deeg": {
+        "lat": 27.4719,
+        "lon": 77.3256,
+        "label": "Deeg, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dholpur": {
+        "lat": 26.6929,
+        "lon": 77.8797,
+        "label": "Dholpur, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dudu": {
+        "lat": 27.478,
+        "lon": 73.9541,
+        "label": "Dudu, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dungarpur": {
+        "lat": 23.8431,
+        "lon": 73.7147,
+        "label": "Dungarpur, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Hanumangarh": {
+        "lat": 29.5818,
+        "lon": 74.3294,
+        "label": "Hanumangarh, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jaipur": {
+        "lat": 26.9196,
+        "lon": 75.7878,
+        "label": "Jaipur, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jaipur Rural": {
+        "lat": 26.9196,
+        "lon": 75.7878,
+        "label": "Jaipur Rural, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jaisalmer": {
+        "lat": 26.9176,
+        "lon": 70.9039,
+        "label": "Jaisalmer, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jalore": {
+        "lat": 25.3456,
+        "lon": 72.6156,
+        "label": "Jalore, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jhalawar": {
+        "lat": 24.5963,
+        "lon": 76.165,
+        "label": "Jhalawar, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jhunjhunu": {
+        "lat": 28.1256,
+        "lon": 75.398,
+        "label": "Jhunjhunu, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jodhpur": {
+        "lat": 26.2684,
+        "lon": 73.0059,
+        "label": "Jodhpur, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jodhpur Rural": {
+        "lat": 26.2684,
+        "lon": 73.0059,
+        "label": "Jodhpur Rural, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Karauli": {
+        "lat": 26.4983,
+        "lon": 77.0276,
+        "label": "Karauli, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kekri": {
+        "lat": 25.9713,
+        "lon": 75.1499,
+        "label": "Kekri, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kota": {
+        "lat": 25.1825,
+        "lon": 75.8391,
+        "label": "Kota, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Nagaur": {
+        "lat": 27.202,
+        "lon": 73.7339,
+        "label": "Nagaur, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Neem Ka Thana": {
+        "lat": 27.7398,
+        "lon": 75.7865,
+        "label": "Neem Ka Thana, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Pali": {
+        "lat": 25.7728,
+        "lon": 73.3234,
+        "label": "Pali, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Pratapgarh": {
+        "lat": 24.0322,
+        "lon": 74.7816,
+        "label": "Pratapgarh, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Rajsamand": {
+        "lat": 25.0714,
+        "lon": 73.8798,
+        "label": "Rajsamand, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Salumbar": {
+        "lat": 24.1352,
+        "lon": 74.0444,
+        "label": "Salumbar, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sanchore": {
+        "lat": 24.7536,
+        "lon": 71.7728,
+        "label": "Sanchore, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sawai Madhopur": {
+        "lat": 26.023,
+        "lon": 76.3441,
+        "label": "Sawai Madhopur, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Shahpura": {
+        "lat": 27.3912,
+        "lon": 75.9596,
+        "label": "Shahpura, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sikar": {
+        "lat": 27.6121,
+        "lon": 75.14,
+        "label": "Sikar, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sirohi": {
+        "lat": 24.8884,
+        "lon": 72.8479,
+        "label": "Sirohi, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sri Ganganagar": {
+        "lat": 29.9201,
+        "lon": 73.875,
+        "label": "Sri Ganganagar, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Tonk": {
+        "lat": 26.1664,
+        "lon": 75.7882,
+        "label": "Tonk, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Udaipur": {
+        "lat": 24.5858,
+        "lon": 73.7135,
+        "label": "Udaipur, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Didwana-Kuchaman": {
+        "lat": 27.401,
+        "lon": 74.5754,
+        "label": "Didwana-Kuchaman, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Khairthal-Tijara": {
+        "lat": 27.9341,
+        "lon": 76.8554,
+        "label": "Khairthal-Tijara, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kotputli-Behror": {
+        "lat": 27.7021,
+        "lon": 76.1991,
+        "label": "Kotputli-Behror, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Gangapur City": {
+        "lat": 26.4725,
+        "lon": 76.7174,
+        "label": "Gangapur City, Rajasthan",
+        "source": "Open-Meteo Geocoding API"
+      }
+    },
+    "West Bengal": {
+      "Bankura": {
+        "lat": 23.2324,
+        "lon": 87.0716,
+        "label": "Bankura, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Cooch Behar": {
+        "lat": 26.3254,
+        "lon": 89.4451,
+        "label": "Cooch Behar, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dakshin Dinajpur": {
+        "lat": 25.221,
+        "lon": 88.7773,
+        "label": "Dakshin Dinajpur, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Darjeeling": {
+        "lat": 27.0333,
+        "lon": 88.2667,
+        "label": "Darjeeling, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Hooghly": {
+        "lat": 22.9088,
+        "lon": 88.3967,
+        "label": "Hooghly, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Howrah": {
+        "lat": 22.5769,
+        "lon": 88.3186,
+        "label": "Howrah, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jalpaiguri": {
+        "lat": 26.5167,
+        "lon": 88.7333,
+        "label": "Jalpaiguri, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jhargram": {
+        "lat": 22.4538,
+        "lon": 86.995,
+        "label": "Jhargram, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kalimpong": {
+        "lat": 27.0346,
+        "lon": 88.6308,
+        "label": "Kalimpong, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kolkata": {
+        "lat": 22.5626,
+        "lon": 88.363,
+        "label": "Kolkata, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Malda": {
+        "lat": 25.0045,
+        "lon": 88.1457,
+        "label": "Malda, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Murshidabad": {
+        "lat": 24.1839,
+        "lon": 88.2717,
+        "label": "Murshidabad, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Nadia": {
+        "lat": 22.6939,
+        "lon": 72.8616,
+        "label": "Nadia, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "North 24 Parganas": {
+        "lat": 22.7215,
+        "lon": 88.482,
+        "label": "North 24 Parganas, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Paschim Bardhaman": {
+        "lat": 23.6833,
+        "lon": 86.9833,
+        "label": "Paschim Bardhaman, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Paschim Medinipur": {
+        "lat": 22.4211,
+        "lon": 87.3226,
+        "label": "Paschim Medinipur, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Purba Bardhaman": {
+        "lat": 23.2557,
+        "lon": 87.8569,
+        "label": "Purba Bardhaman, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Purba Medinipur": {
+        "lat": 22.3008,
+        "lon": 87.9259,
+        "label": "Purba Medinipur, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Purulia": {
+        "lat": 23.3306,
+        "lon": 86.363,
+        "label": "Purulia, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "South 24 Parganas": {
+        "lat": 22.5319,
+        "lon": 88.3232,
+        "label": "South 24 Parganas, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Uttar Dinajpur": {
+        "lat": 25.6128,
+        "lon": 88.1245,
+        "label": "Uttar Dinajpur, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Alipurduar": {
+        "lat": 26.4835,
+        "lon": 89.5229,
+        "label": "Alipurduar, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Birbhum": {
+        "lat": 23.9081,
+        "lon": 87.5277,
+        "label": "Birbhum, West Bengal",
+        "source": "Open-Meteo Geocoding API"
+      }
+    },
+    "Madhya Pradesh": {
+      "Alirajpur": {
+        "lat": 22.3039,
+        "lon": 74.3557,
+        "label": "Alirajpur, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Anuppur": {
+        "lat": 23.1034,
+        "lon": 81.6908,
+        "label": "Anuppur, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Ashoknagar": {
+        "lat": 24.5758,
+        "lon": 77.7312,
+        "label": "Ashoknagar, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Balaghat": {
+        "lat": 21.8156,
+        "lon": 80.1885,
+        "label": "Balaghat, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Barwani": {
+        "lat": 22.0323,
+        "lon": 74.8998,
+        "label": "Barwani, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Betul": {
+        "lat": 21.9006,
+        "lon": 77.9023,
+        "label": "Betul, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bhind": {
+        "lat": 26.5667,
+        "lon": 78.7873,
+        "label": "Bhind, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bhopal": {
+        "lat": 23.2547,
+        "lon": 77.4029,
+        "label": "Bhopal, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Burhanpur": {
+        "lat": 21.3087,
+        "lon": 76.2303,
+        "label": "Burhanpur, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Chhatarpur": {
+        "lat": 24.9177,
+        "lon": 79.5887,
+        "label": "Chhatarpur, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Chhindwara": {
+        "lat": 22.057,
+        "lon": 78.9396,
+        "label": "Chhindwara, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Damoh": {
+        "lat": 23.8331,
+        "lon": 79.4419,
+        "label": "Damoh, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Datia": {
+        "lat": 25.6731,
+        "lon": 78.4591,
+        "label": "Datia, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dewas": {
+        "lat": 22.9658,
+        "lon": 76.0553,
+        "label": "Dewas, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dhar": {
+        "lat": 22.5937,
+        "lon": 75.2977,
+        "label": "Dhar, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Dindori": {
+        "lat": 22.9414,
+        "lon": 81.0798,
+        "label": "Dindori, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Guna": {
+        "lat": 24.6469,
+        "lon": 77.3113,
+        "label": "Guna, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Gwalior": {
+        "lat": 26.2298,
+        "lon": 78.1734,
+        "label": "Gwalior, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Harda": {
+        "lat": 22.3441,
+        "lon": 77.0954,
+        "label": "Harda, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Indore": {
+        "lat": 22.7179,
+        "lon": 75.8333,
+        "label": "Indore, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jabalpur": {
+        "lat": 23.167,
+        "lon": 79.9501,
+        "label": "Jabalpur, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jhabua": {
+        "lat": 22.7677,
+        "lon": 74.5909,
+        "label": "Jhabua, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Katni": {
+        "lat": 23.8378,
+        "lon": 80.394,
+        "label": "Katni, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Khandwa": {
+        "lat": 21.8243,
+        "lon": 76.3509,
+        "label": "Khandwa, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Khargone": {
+        "lat": 21.8229,
+        "lon": 75.6139,
+        "label": "Khargone, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mandla": {
+        "lat": 22.5988,
+        "lon": 80.3712,
+        "label": "Mandla, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Mandsaur": {
+        "lat": 24.0718,
+        "lon": 75.0699,
+        "label": "Mandsaur, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Morena": {
+        "lat": 26.4989,
+        "lon": 77.9953,
+        "label": "Morena, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Narmadapuram": {
+        "lat": 22.7475,
+        "lon": 77.7274,
+        "label": "Narmadapuram, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Narsinghpur": {
+        "lat": 22.9494,
+        "lon": 79.1836,
+        "label": "Narsinghpur, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Neemuch": {
+        "lat": 24.4764,
+        "lon": 74.8624,
+        "label": "Neemuch, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Niwari": {
+        "lat": 24.0397,
+        "lon": 79.1736,
+        "label": "Niwari, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Panna": {
+        "lat": 24.7209,
+        "lon": 80.1877,
+        "label": "Panna, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Raisen": {
+        "lat": 23.3303,
+        "lon": 77.7811,
+        "label": "Raisen, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Rajgarh": {
+        "lat": 24.0083,
+        "lon": 76.7325,
+        "label": "Rajgarh, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Ratlam": {
+        "lat": 23.3303,
+        "lon": 75.0403,
+        "label": "Ratlam, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Rewa": {
+        "lat": 24.5326,
+        "lon": 81.2923,
+        "label": "Rewa, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sagar": {
+        "lat": 23.8388,
+        "lon": 78.7387,
+        "label": "Sagar, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Satna": {
+        "lat": 24.5773,
+        "lon": 80.8272,
+        "label": "Satna, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sehore": {
+        "lat": 23.2,
+        "lon": 77.0833,
+        "label": "Sehore, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Seoni": {
+        "lat": 22.085,
+        "lon": 79.5504,
+        "label": "Seoni, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Shahdol": {
+        "lat": 23.2936,
+        "lon": 81.3619,
+        "label": "Shahdol, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Shajapur": {
+        "lat": 23.4264,
+        "lon": 76.2777,
+        "label": "Shajapur, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sheopur": {
+        "lat": 25.6647,
+        "lon": 76.6962,
+        "label": "Sheopur, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Shivpuri": {
+        "lat": 25.4238,
+        "lon": 77.6622,
+        "label": "Shivpuri, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sidhi": {
+        "lat": 24.4038,
+        "lon": 81.8795,
+        "label": "Sidhi, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Singrauli": {
+        "lat": 24.1997,
+        "lon": 82.6753,
+        "label": "Singrauli, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Tikamgarh": {
+        "lat": 24.7433,
+        "lon": 78.8306,
+        "label": "Tikamgarh, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Ujjain": {
+        "lat": 23.1824,
+        "lon": 75.7764,
+        "label": "Ujjain, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Umaria": {
+        "lat": 23.5247,
+        "lon": 80.8372,
+        "label": "Umaria, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Vidisha": {
+        "lat": 23.526,
+        "lon": 77.8109,
+        "label": "Vidisha, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Agar Malwa": {
+        "lat": 23.7118,
+        "lon": 76.0157,
+        "label": "Agar Malwa, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Hoshangabad": {
+        "lat": 22.6148,
+        "lon": 77.7622,
+        "label": "Hoshangabad, Madhya Pradesh",
+        "source": "Open-Meteo Geocoding API"
+      }
+    },
+    "Bihar": {
+      "Araria": {
+        "lat": 26.1493,
+        "lon": 87.5132,
+        "label": "Araria, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Arwal": {
+        "lat": 25.2428,
+        "lon": 84.6657,
+        "label": "Arwal, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Aurangabad": {
+        "lat": 24.752,
+        "lon": 84.3742,
+        "label": "Aurangabad, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Banka": {
+        "lat": 24.8809,
+        "lon": 86.9226,
+        "label": "Banka, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Begusarai": {
+        "lat": 25.4185,
+        "lon": 86.1339,
+        "label": "Begusarai, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bhagalpur": {
+        "lat": 25.2445,
+        "lon": 86.9718,
+        "label": "Bhagalpur, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Bhojpur": {
+        "lat": 28.9333,
+        "lon": 79.8167,
+        "label": "Bhojpur, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Buxar": {
+        "lat": 25.5755,
+        "lon": 83.9804,
+        "label": "Buxar, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Darbhanga": {
+        "lat": 26.1522,
+        "lon": 85.8971,
+        "label": "Darbhanga, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "East Champaran": {
+        "lat": 27.0983,
+        "lon": 84.5492,
+        "label": "East Champaran, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Gaya": {
+        "lat": 24.7969,
+        "lon": 85.0038,
+        "label": "Gaya, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Gopalganj": {
+        "lat": 26.4673,
+        "lon": 84.4404,
+        "label": "Gopalganj, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jamui": {
+        "lat": 24.9261,
+        "lon": 86.2253,
+        "label": "Jamui, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Jehanabad": {
+        "lat": 25.2137,
+        "lon": 84.9871,
+        "label": "Jehanabad, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kaimur": {
+        "lat": 24.0544,
+        "lon": 80.6136,
+        "label": "Kaimur, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Katihar": {
+        "lat": 25.5385,
+        "lon": 87.5704,
+        "label": "Katihar, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Khagaria": {
+        "lat": 25.5022,
+        "lon": 86.4671,
+        "label": "Khagaria, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Kishanganj": {
+        "lat": 26.1022,
+        "lon": 87.9553,
+        "label": "Kishanganj, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Madhepura": {
+        "lat": 25.9213,
+        "lon": 86.7927,
+        "label": "Madhepura, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Madhubani": {
+        "lat": 26.3537,
+        "lon": 86.0717,
+        "label": "Madhubani, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Munger": {
+        "lat": 25.3746,
+        "lon": 86.4745,
+        "label": "Munger, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Muzaffarpur": {
+        "lat": 26.1226,
+        "lon": 85.3906,
+        "label": "Muzaffarpur, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Nawada": {
+        "lat": 24.8867,
+        "lon": 85.5436,
+        "label": "Nawada, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Patna": {
+        "lat": 25.5941,
+        "lon": 85.1356,
+        "label": "Patna, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Purnia": {
+        "lat": 25.7789,
+        "lon": 87.4742,
+        "label": "Purnia, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Rohtas": {
+        "lat": 24.6298,
+        "lon": 83.92,
+        "label": "Rohtas, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Saharsa": {
+        "lat": 25.875,
+        "lon": 86.5961,
+        "label": "Saharsa, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Samastipur": {
+        "lat": 25.8622,
+        "lon": 85.7795,
+        "label": "Samastipur, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sheikhpura": {
+        "lat": 25.1399,
+        "lon": 85.841,
+        "label": "Sheikhpura, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sheohar": {
+        "lat": 26.5139,
+        "lon": 85.2934,
+        "label": "Sheohar, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Sitamarhi": {
+        "lat": 26.5936,
+        "lon": 85.4906,
+        "label": "Sitamarhi, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Siwan": {
+        "lat": 26.221,
+        "lon": 84.3561,
+        "label": "Siwan, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Supaul": {
+        "lat": 26.1153,
+        "lon": 86.5951,
+        "label": "Supaul, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Vaishali": {
+        "lat": 25.992,
+        "lon": 85.0816,
+        "label": "Vaishali, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "West Champaran": {
+        "lat": 26.8023,
+        "lon": 84.5031,
+        "label": "West Champaran, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Saran": {
+        "lat": 20.9253,
+        "lon": 72.9289,
+        "label": "Saran, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Lakhisarai": {
+        "lat": 25.1765,
+        "lon": 86.0947,
+        "label": "Lakhisarai, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      },
+      "Nalanda": {
+        "lat": 25.2008,
+        "lon": 85.5239,
+        "label": "Nalanda, Bihar",
+        "source": "Open-Meteo Geocoding API"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "uzhavan-ai-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node frontend/build.mjs",
+    "dev": "node frontend/build.mjs"
+  }
+}

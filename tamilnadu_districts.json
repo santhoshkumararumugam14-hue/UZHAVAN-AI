@@ -1,0 +1,745 @@
+{
+  "Ariyalur": {
+    "district": "Ariyalur",
+    "main_soils": [
+      "Clay",
+      "Red Loamy",
+      "Black Soil"
+    ],
+    "main_mandi": "Ariyalur",
+    "avg_rainfall_mm": 954,
+    "water_level": "Low",
+    "popular_crops": [
+      "Paddy",
+      "Maize",
+      "Groundnut",
+      "Cotton",
+      "Sugarcane"
+    ],
+    "lat": 11.13,
+    "lon": 79.07
+  },
+  "Chengalpattu": {
+    "district": "Chengalpattu",
+    "main_soils": [
+      "Clay",
+      "Clay Loamy",
+      "Red Loamy"
+    ],
+    "main_mandi": "Chengalpattu",
+    "avg_rainfall_mm": 1200,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Paddy",
+      "Black Gram",
+      "Groundnut",
+      "Sugarcane",
+      "Banana"
+    ],
+    "lat": 12.68,
+    "lon": 79.98
+  },
+  "Chennai": {
+    "district": "Chennai",
+    "main_soils": [
+      "Sandy",
+      "Alluvial",
+      "Clay"
+    ],
+    "main_mandi": "Koyambedu",
+    "avg_rainfall_mm": 1400,
+    "water_level": "Low",
+    "popular_crops": [
+      "Paddy",
+      "Vegetables",
+      "Banana",
+      "Coconut",
+      "Greens"
+    ],
+    "lat": 13.08,
+    "lon": 80.27
+  },
+  "Coimbatore": {
+    "district": "Coimbatore",
+    "main_soils": [
+      "Black Soil",
+      "Red Loamy"
+    ],
+    "main_mandi": "Coimbatore",
+    "avg_rainfall_mm": 700,
+    "water_level": "Low",
+    "popular_crops": [
+      "Coconut",
+      "Maize",
+      "Cotton",
+      "Sorghum",
+      "Banana"
+    ],
+    "lat": 11.01,
+    "lon": 76.95
+  },
+  "Cuddalore": {
+    "district": "Cuddalore",
+    "main_soils": [
+      "Alluvial",
+      "Sandy Loamy",
+      "Red Loamy"
+    ],
+    "main_mandi": "Cuddalore",
+    "avg_rainfall_mm": 1162,
+    "water_level": "High",
+    "popular_crops": [
+      "Paddy",
+      "Sugarcane",
+      "Groundnut",
+      "Black Gram",
+      "Banana"
+    ],
+    "lat": 11.74,
+    "lon": 79.77
+  },
+  "Dharmapuri": {
+    "district": "Dharmapuri",
+    "main_soils": [
+      "Red Loamy",
+      "Sandy Loamy"
+    ],
+    "main_mandi": "Dharmapuri",
+    "avg_rainfall_mm": 853,
+    "water_level": "Low",
+    "popular_crops": [
+      "Ragi",
+      "Groundnut",
+      "Maize",
+      "Sorghum",
+      "Tomato"
+    ],
+    "lat": 12.12,
+    "lon": 78.15
+  },
+  "Dindigul": {
+    "district": "Dindigul",
+    "main_soils": [
+      "Red Loamy",
+      "Black Soil"
+    ],
+    "main_mandi": "Dindigul",
+    "avg_rainfall_mm": 836,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Maize",
+      "Cotton",
+      "Onion",
+      "Groundnut",
+      "Tomato"
+    ],
+    "lat": 10.36,
+    "lon": 77.96
+  },
+  "Erode": {
+    "district": "Erode",
+    "main_soils": [
+      "Red Loamy",
+      "Sandy Loamy"
+    ],
+    "main_mandi": "Erode",
+    "avg_rainfall_mm": 700,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Turmeric",
+      "Paddy",
+      "Sugarcane",
+      "Cotton",
+      "Banana"
+    ],
+    "lat": 11.34,
+    "lon": 77.72
+  },
+  "Kallakurichi": {
+    "district": "Kallakurichi",
+    "main_soils": [
+      "Red Loamy",
+      "Black Soil",
+      "Clay Loamy"
+    ],
+    "main_mandi": "Kallakurichi",
+    "avg_rainfall_mm": 1030,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Sugarcane",
+      "Paddy",
+      "Maize",
+      "Groundnut",
+      "Black Gram"
+    ],
+    "lat": 11.73,
+    "lon": 78.95
+  },
+  "Kanchipuram": {
+    "district": "Kanchipuram",
+    "main_soils": [
+      "Clay",
+      "Red Loamy",
+      "Sandy Loamy"
+    ],
+    "main_mandi": "Kanchipuram",
+    "avg_rainfall_mm": 1213,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Paddy",
+      "Groundnut",
+      "Black Gram",
+      "Sugarcane",
+      "Sesame"
+    ],
+    "lat": 12.83,
+    "lon": 79.7
+  },
+  "Kanyakumari": {
+    "district": "Kanyakumari",
+    "main_soils": [
+      "Red Loamy",
+      "Alluvial",
+      "Laterite"
+    ],
+    "main_mandi": "Nagercoil",
+    "avg_rainfall_mm": 1448,
+    "water_level": "High",
+    "popular_crops": [
+      "Paddy",
+      "Coconut",
+      "Banana",
+      "Rubber",
+      "Tapioca"
+    ],
+    "lat": 8.08,
+    "lon": 77.53
+  },
+  "Karur": {
+    "district": "Karur",
+    "main_soils": [
+      "Red Loamy",
+      "Black Soil",
+      "Alluvial"
+    ],
+    "main_mandi": "Karur",
+    "avg_rainfall_mm": 652,
+    "water_level": "Low",
+    "popular_crops": [
+      "Paddy",
+      "Sugarcane",
+      "Banana",
+      "Sorghum",
+      "Groundnut"
+    ],
+    "lat": 10.96,
+    "lon": 78.08
+  },
+  "Krishnagiri": {
+    "district": "Krishnagiri",
+    "main_soils": [
+      "Red Loamy",
+      "Sandy Loamy"
+    ],
+    "main_mandi": "Krishnagiri",
+    "avg_rainfall_mm": 830,
+    "water_level": "Low",
+    "popular_crops": [
+      "Ragi",
+      "Mango",
+      "Tomato",
+      "Groundnut",
+      "Maize"
+    ],
+    "lat": 12.51,
+    "lon": 78.21
+  },
+  "Madurai": {
+    "district": "Madurai",
+    "main_soils": [
+      "Black Soil",
+      "Red Loamy",
+      "Clay Loamy"
+    ],
+    "main_mandi": "Madurai",
+    "avg_rainfall_mm": 850,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Paddy",
+      "Cotton",
+      "Banana",
+      "Groundnut",
+      "Sorghum"
+    ],
+    "lat": 9.92,
+    "lon": 78.11
+  },
+  "Mayiladuthurai": {
+    "district": "Mayiladuthurai",
+    "main_soils": [
+      "Alluvial",
+      "Clay",
+      "Sandy Loamy"
+    ],
+    "main_mandi": "Mayiladuthurai",
+    "avg_rainfall_mm": 1150,
+    "water_level": "High",
+    "popular_crops": [
+      "Paddy",
+      "Black Gram",
+      "Green Gram",
+      "Sugarcane",
+      "Banana"
+    ],
+    "lat": 11.1,
+    "lon": 79.65
+  },
+  "Nagapattinam": {
+    "district": "Nagapattinam",
+    "main_soils": [
+      "Alluvial",
+      "Clay",
+      "Sandy"
+    ],
+    "main_mandi": "Nagapattinam",
+    "avg_rainfall_mm": 1337,
+    "water_level": "High",
+    "popular_crops": [
+      "Paddy",
+      "Black Gram",
+      "Green Gram",
+      "Groundnut",
+      "Sesame"
+    ],
+    "lat": 10.76,
+    "lon": 79.84
+  },
+  "Namakkal": {
+    "district": "Namakkal",
+    "main_soils": [
+      "Red Loamy",
+      "Black Soil"
+    ],
+    "main_mandi": "Namakkal",
+    "avg_rainfall_mm": 716,
+    "water_level": "Low",
+    "popular_crops": [
+      "Maize",
+      "Groundnut",
+      "Tapioca",
+      "Sorghum",
+      "Sugarcane"
+    ],
+    "lat": 11.22,
+    "lon": 78.16
+  },
+  "Nilgiris": {
+    "district": "Nilgiris",
+    "main_soils": [
+      "Laterite",
+      "Red Loamy"
+    ],
+    "main_mandi": "Udhagamandalam",
+    "avg_rainfall_mm": 1900,
+    "water_level": "High",
+    "popular_crops": [
+      "Tea",
+      "Potato",
+      "Carrot",
+      "Cabbage",
+      "Coffee"
+    ],
+    "lat": 11.4,
+    "lon": 76.69
+  },
+  "Perambalur": {
+    "district": "Perambalur",
+    "main_soils": [
+      "Black Soil",
+      "Red Loamy",
+      "Clay"
+    ],
+    "main_mandi": "Perambalur",
+    "avg_rainfall_mm": 908,
+    "water_level": "Low",
+    "popular_crops": [
+      "Maize",
+      "Cotton",
+      "Onion",
+      "Paddy",
+      "Groundnut"
+    ],
+    "lat": 11.23,
+    "lon": 78.88
+  },
+  "Pudukkottai": {
+    "district": "Pudukkottai",
+    "main_soils": [
+      "Red Loamy",
+      "Sandy Loamy",
+      "Clay"
+    ],
+    "main_mandi": "Pudukkottai",
+    "avg_rainfall_mm": 922,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Paddy",
+      "Groundnut",
+      "Banana",
+      "Sugarcane",
+      "Black Gram"
+    ],
+    "lat": 10.38,
+    "lon": 78.8
+  },
+  "Ramanathapuram": {
+    "district": "Ramanathapuram",
+    "main_soils": [
+      "Sandy",
+      "Red Sandy"
+    ],
+    "main_mandi": "Ramanathapuram",
+    "avg_rainfall_mm": 830,
+    "water_level": "Low",
+    "popular_crops": [
+      "Paddy",
+      "Chilli",
+      "Cotton",
+      "Groundnut",
+      "Sesame"
+    ],
+    "lat": 9.36,
+    "lon": 78.83
+  },
+  "Ranipet": {
+    "district": "Ranipet",
+    "main_soils": [
+      "Red Loamy",
+      "Sandy Loamy",
+      "Clay"
+    ],
+    "main_mandi": "Arcot",
+    "avg_rainfall_mm": 980,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Paddy",
+      "Groundnut",
+      "Sugarcane",
+      "Banana",
+      "Ragi"
+    ],
+    "lat": 12.92,
+    "lon": 79.33
+  },
+  "Salem": {
+    "district": "Salem",
+    "main_soils": [
+      "Red Loamy",
+      "Black Soil",
+      "Sandy Loamy"
+    ],
+    "main_mandi": "Salem",
+    "avg_rainfall_mm": 980,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Tapioca",
+      "Maize",
+      "Paddy",
+      "Sugarcane",
+      "Cotton"
+    ],
+    "lat": 11.66,
+    "lon": 78.14
+  },
+  "Sivaganga": {
+    "district": "Sivaganga",
+    "main_soils": [
+      "Red Loamy",
+      "Sandy Loamy"
+    ],
+    "main_mandi": "Sivaganga",
+    "avg_rainfall_mm": 904,
+    "water_level": "Low",
+    "popular_crops": [
+      "Paddy",
+      "Sugarcane",
+      "Groundnut",
+      "Coconut",
+      "Chilli"
+    ],
+    "lat": 9.84,
+    "lon": 78.48
+  },
+  "Tenkasi": {
+    "district": "Tenkasi",
+    "main_soils": [
+      "Red Loamy",
+      "Black Soil",
+      "Alluvial"
+    ],
+    "main_mandi": "Tenkasi",
+    "avg_rainfall_mm": 870,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Paddy",
+      "Banana",
+      "Coconut",
+      "Maize",
+      "Cotton"
+    ],
+    "lat": 8.95,
+    "lon": 77.31
+  },
+  "Thanjavur": {
+    "district": "Thanjavur",
+    "main_soils": [
+      "Alluvial",
+      "Clay"
+    ],
+    "main_mandi": "Thanjavur",
+    "avg_rainfall_mm": 1050,
+    "water_level": "High",
+    "popular_crops": [
+      "Paddy",
+      "Banana",
+      "Black Gram",
+      "Sugarcane",
+      "Sesame"
+    ],
+    "lat": 10.78,
+    "lon": 79.13
+  },
+  "Theni": {
+    "district": "Theni",
+    "main_soils": [
+      "Red Loamy",
+      "Black Soil"
+    ],
+    "main_mandi": "Theni",
+    "avg_rainfall_mm": 830,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Banana",
+      "Grapes",
+      "Paddy",
+      "Cotton",
+      "Maize"
+    ],
+    "lat": 10.01,
+    "lon": 77.47
+  },
+  "Thoothukudi": {
+    "district": "Thoothukudi",
+    "main_soils": [
+      "Black Soil",
+      "Red Sandy",
+      "Sandy"
+    ],
+    "main_mandi": "Kovilpatti",
+    "avg_rainfall_mm": 662,
+    "water_level": "Low",
+    "popular_crops": [
+      "Bajra",
+      "Cotton",
+      "Banana",
+      "Black Gram",
+      "Maize"
+    ],
+    "lat": 8.8,
+    "lon": 78.13
+  },
+  "Tiruchirappalli": {
+    "district": "Tiruchirappalli",
+    "main_soils": [
+      "Alluvial",
+      "Black Soil",
+      "Red Loamy"
+    ],
+    "main_mandi": "Tiruchirappalli",
+    "avg_rainfall_mm": 841,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Paddy",
+      "Banana",
+      "Cotton",
+      "Maize",
+      "Sugarcane"
+    ],
+    "lat": 10.79,
+    "lon": 78.7
+  },
+  "Tirunelveli": {
+    "district": "Tirunelveli",
+    "main_soils": [
+      "Red Loamy",
+      "Black Soil",
+      "Alluvial"
+    ],
+    "main_mandi": "Tirunelveli",
+    "avg_rainfall_mm": 815,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Paddy",
+      "Banana",
+      "Coconut",
+      "Maize",
+      "Black Gram"
+    ],
+    "lat": 8.71,
+    "lon": 77.75
+  },
+  "Tirupathur": {
+    "district": "Tirupathur",
+    "main_soils": [
+      "Red Loamy",
+      "Sandy Loamy"
+    ],
+    "main_mandi": "Tirupathur",
+    "avg_rainfall_mm": 930,
+    "water_level": "Low",
+    "popular_crops": [
+      "Paddy",
+      "Groundnut",
+      "Sugarcane",
+      "Coconut",
+      "Ragi"
+    ],
+    "lat": 12.49,
+    "lon": 78.56
+  },
+  "Tiruppur": {
+    "district": "Tiruppur",
+    "main_soils": [
+      "Black Soil",
+      "Red Loamy"
+    ],
+    "main_mandi": "Tiruppur",
+    "avg_rainfall_mm": 618,
+    "water_level": "Low",
+    "popular_crops": [
+      "Cotton",
+      "Maize",
+      "Onion",
+      "Groundnut",
+      "Sunflower"
+    ],
+    "lat": 11.1,
+    "lon": 77.34
+  },
+  "Tiruvallur": {
+    "district": "Tiruvallur",
+    "main_soils": [
+      "Sandy Loamy",
+      "Clay Loamy",
+      "Alluvial"
+    ],
+    "main_mandi": "Tiruvallur",
+    "avg_rainfall_mm": 1152,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Paddy",
+      "Groundnut",
+      "Sugarcane",
+      "Black Gram",
+      "Sesame"
+    ],
+    "lat": 13.14,
+    "lon": 79.91
+  },
+  "Tiruvannamalai": {
+    "district": "Tiruvannamalai",
+    "main_soils": [
+      "Red Loamy",
+      "Clay Loamy"
+    ],
+    "main_mandi": "Tiruvannamalai",
+    "avg_rainfall_mm": 1075,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Paddy",
+      "Groundnut",
+      "Sugarcane",
+      "Black Gram",
+      "Bajra"
+    ],
+    "lat": 12.2266,
+    "lon": 79.0746
+  },
+  "Tiruvarur": {
+    "district": "Tiruvarur",
+    "main_soils": [
+      "Alluvial",
+      "Clay"
+    ],
+    "main_mandi": "Tiruvarur",
+    "avg_rainfall_mm": 1173,
+    "water_level": "High",
+    "popular_crops": [
+      "Paddy",
+      "Black Gram",
+      "Green Gram",
+      "Cotton",
+      "Sesame"
+    ],
+    "lat": 10.7727,
+    "lon": 79.6368
+  },
+  "Vellore": {
+    "district": "Vellore",
+    "main_soils": [
+      "Red Loamy",
+      "Sandy Loamy"
+    ],
+    "main_mandi": "Vellore",
+    "avg_rainfall_mm": 953,
+    "water_level": "Low",
+    "popular_crops": [
+      "Paddy",
+      "Groundnut",
+      "Sugarcane",
+      "Coconut",
+      "Banana"
+    ],
+    "lat": 12.91,
+    "lon": 79.13
+  },
+  "Viluppuram": {
+    "district": "Viluppuram",
+    "main_soils": [
+      "Red Loamy",
+      "Clay Loamy",
+      "Sandy Loamy"
+    ],
+    "main_mandi": "Viluppuram",
+    "avg_rainfall_mm": 1060,
+    "water_level": "Medium",
+    "popular_crops": [
+      "Paddy",
+      "Sugarcane",
+      "Groundnut",
+      "Black Gram",
+      "Maize"
+    ],
+    "lat": 11.94,
+    "lon": 79.49
+  },
+  "Virudhunagar": {
+    "district": "Virudhunagar",
+    "main_soils": [
+      "Black Soil",
+      "Red Loamy"
+    ],
+    "main_mandi": "Virudhunagar",
+    "avg_rainfall_mm": 820,
+    "water_level": "Low",
+    "popular_crops": [
+      "Cotton",
+      "Maize",
+      "Paddy",
+      "Chilli",
+      "Black Gram"
+    ],
+    "lat": 9.58,
+    "lon": 77.95
+  }
+}

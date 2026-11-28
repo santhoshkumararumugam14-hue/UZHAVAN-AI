@@ -1,0 +1,45 @@
+<!-- Uzhavan AI Grounded Chatbot Component -->
+<div id="uzhavan-chat-root" data-csrf="{{ csrf_token() }}">
+  <!-- Floating Action Button -->
+  <button type="button" id="chat-fab" class="chat-fab" onclick="toggleChatPanel()" aria-label="Ask Uzhavan">
+    <span aria-hidden="true">💬</span>
+    <span id="chat-fab-label">Ask Uzhavan</span>
+  </button>
+
+  <!-- Chat Panel / Mobile Bottom Sheet -->
+  <aside id="chat-panel" class="chat-panel" role="dialog" aria-label="Uzhavan AI Assistant" aria-hidden="true">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <span class="chat-avatar" aria-hidden="true">🌾</span>
+        <div>
+          <div class="chat-title">Uzhavan AI</div>
+          <div class="chat-subtitle" id="chat-subtitle">Grounded Farm Assistant</div>
+        </div>
+      </div>
+      <button type="button" class="chat-close-btn" onclick="toggleChatPanel()" aria-label="Close chat">✕</button>
+    </div>
+
+    <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+    <div id="chat-typing" class="chat-typing" style="display:none;">
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+      <span class="typing-dot"></span>
+    </div>
+
+    <!-- Quick Suggestion Chips -->
+    <div id="chat-chips" class="chat-chips">
+      <button type="button" class="chat-chip" onclick="sendQuickChip('Best Crop for Me?')">Best Crop for Me?</button>
+      <button type="button" class="chat-chip" onclick="sendQuickChip('Profit Evlo?')">Profit Evlo?</button>
+      <button type="button" class="chat-chip" onclick="sendQuickChip('Eppo Sow Pannanum?')">Eppo Sow Pannanum?</button>
+      <button type="button" class="chat-chip" onclick="sendQuickChip('Pongal Demand?')">Pongal Demand?</button>
+    </div>
+
+    <!-- Input Bar -->
+    <form class="chat-input-bar" onsubmit="handleChatSubmit(event)">
+      <button type="button" id="chat-mic-btn" class="chat-icon-btn" onclick="startChatVoice()" aria-label="Voice input" title="Voice input">🎤</button>
+      <input type="text" id="chat-input" class="chat-input" maxlength="500" placeholder="Ask about crops, profit, sowing..." autocomplete="off">
+      <button type="submit" id="chat-send-btn" class="chat-send-btn" aria-label="Send">➤</button>
+    </form>
+  </aside>
+</div>

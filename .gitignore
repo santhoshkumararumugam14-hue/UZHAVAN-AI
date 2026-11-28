@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.flask_secret
+node_modules/
+__pycache__/
+*pycache*
+*.pyc
+*.pyo
+frontend/public/
+uzhavan.db

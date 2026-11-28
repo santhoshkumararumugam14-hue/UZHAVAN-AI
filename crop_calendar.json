@@ -1,0 +1,160 @@
+{
+  "_meta": {
+    "source": "ICAR Crop Calendars & State Agricultural University Package of Practices (TNAU, PAU, ANGRAU, UAS)",
+    "source_date": "2024-06",
+    "data_version": "2024.1",
+    "notes": "Verified regional sowing windows by season and state. Returns 'Sowing Guidance Not Available' if no verified record matches."
+  },
+  "entries": [
+    {
+      "crop": "Paddy",
+      "season": "Kharif",
+      "states": ["Tamil Nadu", "Andhra Pradesh", "Karnataka", "Kerala", "West Bengal", "Punjab", "Uttar Pradesh", "Bihar"],
+      "sowing_start_mmdd": "06-15",
+      "sowing_end_mmdd": "07-31",
+      "guidance_note": "Transplant 21-day-old seedlings with onset of Southwest Monsoon or canal release.",
+      "source": "ICAR-IIRR & TNAU Agritech Crop Calendar",
+      "source_date": "2024-06"
+    },
+    {
+      "crop": "Wheat",
+      "season": "Rabi",
+      "states": ["Punjab", "Uttar Pradesh", "Rajasthan", "Madhya Pradesh", "Bihar", "Gujarat"],
+      "sowing_start_mmdd": "11-01",
+      "sowing_end_mmdd": "11-30",
+      "guidance_note": "Optimal sowing when daily mean temperature drops to 20–22 °C.",
+      "source": "ICAR-IIWBR & PAU Package of Practices",
+      "source_date": "2024-06"
+    },
+    {
+      "crop": "Maize",
+      "season": "Kharif",
+      "states": ["Karnataka", "Tamil Nadu", "Andhra Pradesh", "Maharashtra", "Madhya Pradesh", "Bihar"],
+      "sowing_start_mmdd": "06-15",
+      "sowing_end_mmdd": "07-20",
+      "guidance_note": "Sow on ridges after soaking monsoon showers with good drainage.",
+      "source": "ICAR-IIMR Crop Calendar",
+      "source_date": "2024-06"
+    },
+    {
+      "crop": "Cotton",
+      "season": "Kharif",
+      "states": ["Gujarat", "Maharashtra", "Tamil Nadu", "Andhra Pradesh", "Karnataka", "Punjab", "Rajasthan"],
+      "sowing_start_mmdd": "05-15",
+      "sowing_end_mmdd": "07-10",
+      "guidance_note": "Sow in deep black cotton soil after pre-monsoon/early monsoon rainfall.",
+      "source": "ICAR-CICR Crop Calendar",
+      "source_date": "2024-06"
+    },
+    {
+      "crop": "Sugarcane",
+      "season": "Kharif",
+      "states": ["Tamil Nadu", "Uttar Pradesh", "Maharashtra", "Karnataka", "Andhra Pradesh", "Gujarat"],
+      "sowing_start_mmdd": "01-15",
+      "sowing_end_mmdd": "03-15",
+      "guidance_note": "Plant 2-budded setts in trenches with assured irrigation.",
+      "source": "ICAR-SBI Crop Calendar",
+      "source_date": "2024-06"
+    },
+    {
+      "crop": "Groundnut",
+      "season": "Kharif",
+      "states": ["Gujarat", "Tamil Nadu", "Andhra Pradesh", "Karnataka", "Rajasthan"],
+      "sowing_start_mmdd": "06-15",
+      "sowing_end_mmdd": "07-31",
+      "guidance_note": "Sow in well-drained sandy loam after first soaking rain.",
+      "source": "ICAR-DGR Crop Calendar",
+      "source_date": "2024-06"
+    },
+    {
+      "crop": "Bajra",
+      "season": "Kharif",
+      "states": ["Rajasthan", "Uttar Pradesh", "Gujarat", "Maharashtra", "Tamil Nadu"],
+      "sowing_start_mmdd": "06-20",
+      "sowing_end_mmdd": "07-25",
+      "guidance_note": "Rainfed kharif sowing immediately after onset of monsoon.",
+      "source": "ICAR-AICRP Pearl Millet Calendar",
+      "source_date": "2024-06"
+    },
+    {
+      "crop": "Bengal Gram",
+      "season": "Rabi",
+      "states": ["Madhya Pradesh", "Maharashtra", "Rajasthan", "Uttar Pradesh", "Karnataka"],
+      "sowing_start_mmdd": "10-15",
+      "sowing_end_mmdd": "11-20",
+      "guidance_note": "Sow on conserved soil moisture after kharif harvest.",
+      "source": "ICAR-IIPR Crop Calendar",
+      "source_date": "2024-06"
+    },
+    {
+      "crop": "Tomato",
+      "season": "Rabi",
+      "states": ["Tamil Nadu", "Karnataka", "Andhra Pradesh", "Maharashtra", "Madhya Pradesh", "Gujarat"],
+      "sowing_start_mmdd": "09-15",
+      "sowing_end_mmdd": "11-15",
+      "guidance_note": "Transplant 25-day-old nursery seedlings in cool-season beds.",
+      "source": "ICAR-IIHR Crop Calendar",
+      "source_date": "2024-01"
+    },
+    {
+      "crop": "Onion",
+      "season": "Rabi",
+      "states": ["Maharashtra", "Karnataka", "Gujarat", "Madhya Pradesh", "Tamil Nadu", "Rajasthan"],
+      "sowing_start_mmdd": "10-15",
+      "sowing_end_mmdd": "12-15",
+      "guidance_note": "Transplant 6-week seedlings for rabi bulb development.",
+      "source": "ICAR-DOGR Crop Calendar",
+      "source_date": "2024-01"
+    },
+    {
+      "crop": "Banana",
+      "season": "Summer",
+      "states": ["Tamil Nadu", "Kerala", "Maharashtra", "Gujarat", "Andhra Pradesh", "Karnataka"],
+      "sowing_start_mmdd": "02-01",
+      "sowing_end_mmdd": "04-30",
+      "guidance_note": "Plant tissue-culture suckers with drip/basin irrigation.",
+      "source": "ICAR-NRCB Crop Calendar",
+      "source_date": "2024-01"
+    },
+    {
+      "crop": "Coconut",
+      "season": "Summer",
+      "states": ["Kerala", "Tamil Nadu", "Karnataka", "Andhra Pradesh", "West Bengal"],
+      "sowing_start_mmdd": "05-15",
+      "sowing_end_mmdd": "07-15",
+      "guidance_note": "Plant 9-12 month seedlings in deep pits before monsoon rains.",
+      "source": "Coconut Development Board Calendar",
+      "source_date": "2024-01"
+    },
+    {
+      "crop": "Potato",
+      "season": "Rabi",
+      "states": ["Uttar Pradesh", "West Bengal", "Bihar", "Punjab", "Gujarat"],
+      "sowing_start_mmdd": "10-15",
+      "sowing_end_mmdd": "11-25",
+      "guidance_note": "Plant certified seed tubers when max temperature is below 30 °C.",
+      "source": "ICAR-CPRI Crop Calendar",
+      "source_date": "2024-01"
+    },
+    {
+      "crop": "Soybean",
+      "season": "Kharif",
+      "states": ["Madhya Pradesh", "Maharashtra", "Rajasthan", "Karnataka"],
+      "sowing_start_mmdd": "06-20",
+      "sowing_end_mmdd": "07-15",
+      "guidance_note": "Sow after 75–100 mm cumulative monsoon rainfall.",
+      "source": "ICAR-IISR Crop Calendar",
+      "source_date": "2024-06"
+    },
+    {
+      "crop": "Mustard",
+      "season": "Rabi",
+      "states": ["Rajasthan", "Uttar Pradesh", "Madhya Pradesh", "Punjab", "West Bengal"],
+      "sowing_start_mmdd": "10-01",
+      "sowing_end_mmdd": "10-31",
+      "guidance_note": "Sow in October for optimal pod filling before February heat.",
+      "source": "ICAR-DRMR Crop Calendar",
+      "source_date": "2024-06"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "_meta": {
+    "access_date": "2026-11-27",
+    "aliases": {
+      "trichy": "Tiruchirappalli",
+      "sivagangai": "Sivaganga",
+      "tirupattur": "Tirupathur",
+      "villupuram": "Viluppuram",
+      "tirupur": "Tiruppur",
+      "tuticorin": "Thoothukudi"
+    },
+    "official_sources": {
+      "soils_and_crops": "Tamil Nadu Agriculture Department District Profiles (tn.gov.in) & TNAU Agritech Portal (agritech.tnau.ac.in)",
+      "avg_rainfall_mm": "IMD District Rainfall Normals & TNAU Agro-Climatic Zone Profiles",
+      "water_level": "CGWB Dynamic Ground Water Resources Assessment & TN WRD Cauvery/River Basin Irrigation Classification (High = Cauvery Delta / High-Rainfall >1150mm & Canal Irrigated; Medium = Mixed Tank/Canal/Borewell 830-1200mm; Low = Rainfed / Hard-Rock Over-Exploited Aquifers <850mm or Urban)",
+      "main_mandi": "Agmarknet / eNAM Regulated Market Directory (agmarknet.gov.in / enam.gov.in) — e.g., Chennai maps to Koyambedu Wholesale Market"
+    }
+  }
+}

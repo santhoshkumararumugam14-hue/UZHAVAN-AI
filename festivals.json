@@ -1,0 +1,108 @@
+{
+  "_meta": {
+    "region": "Tamil Nadu & National",
+    "notes": "Verified Tamil Nadu & Indian festival dates for 2026-2027 with high-demand agricultural commodities."
+  },
+  "festivals": [
+    {
+      "festival_name": "Pongal",
+      "date": "2026-01-14",
+      "high_demand_crops": ["Paddy", "Paddy Samba", "Paddy Kuruvai", "Sugarcane", "Turmeric", "Banana", "Black Gram", "Green Gram"]
+    },
+    {
+      "festival_name": "Pongal",
+      "date": "2027-01-14",
+      "high_demand_crops": ["Paddy", "Paddy Samba", "Paddy Kuruvai", "Sugarcane", "Turmeric", "Banana", "Black Gram", "Green Gram"]
+    },
+    {
+      "festival_name": "Thai Poosam",
+      "date": "2026-02-01",
+      "high_demand_crops": ["Sugarcane", "Banana", "Coconut", "Black Gram"]
+    },
+    {
+      "festival_name": "Thai Poosam",
+      "date": "2027-01-22",
+      "high_demand_crops": ["Sugarcane", "Banana", "Coconut", "Black Gram"]
+    },
+    {
+      "festival_name": "Ramzan",
+      "date": "2026-03-20",
+      "high_demand_crops": ["Black Gram", "Green Gram", "Sunflower"]
+    },
+    {
+      "festival_name": "Ramzan",
+      "date": "2027-03-10",
+      "high_demand_crops": ["Black Gram", "Green Gram", "Sunflower"]
+    },
+    {
+      "festival_name": "Tamil New Year",
+      "date": "2026-04-14",
+      "high_demand_crops": ["Paddy", "Paddy Samba", "Sugarcane", "Banana", "Green Gram"]
+    },
+    {
+      "festival_name": "Tamil New Year",
+      "date": "2027-04-14",
+      "high_demand_crops": ["Paddy", "Paddy Samba", "Sugarcane", "Banana", "Green Gram"]
+    },
+    {
+      "festival_name": "Aadi Perukku",
+      "date": "2026-08-03",
+      "high_demand_crops": ["Paddy", "Paddy Kuruvai", "Banana", "Turmeric"]
+    },
+    {
+      "festival_name": "Aadi Perukku",
+      "date": "2027-08-03",
+      "high_demand_crops": ["Paddy", "Paddy Kuruvai", "Banana", "Turmeric"]
+    },
+    {
+      "festival_name": "Aadi Amavasai",
+      "date": "2026-08-12",
+      "high_demand_crops": ["Paddy", "Paddy Kuruvai", "Sesame", "Black Gram"]
+    },
+    {
+      "festival_name": "Aadi Amavasai",
+      "date": "2027-08-02",
+      "high_demand_crops": ["Paddy", "Paddy Kuruvai", "Sesame", "Black Gram"]
+    },
+    {
+      "festival_name": "Navratri",
+      "date": "2026-10-11",
+      "high_demand_crops": ["Groundnut", "Groundnut Kharif", "Black Gram", "Green Gram", "Banana"]
+    },
+    {
+      "festival_name": "Navratri",
+      "date": "2027-10-01",
+      "high_demand_crops": ["Groundnut", "Groundnut Kharif", "Black Gram", "Green Gram", "Banana"]
+    },
+    {
+      "festival_name": "Diwali",
+      "date": "2026-11-08",
+      "high_demand_crops": ["Groundnut", "Groundnut Kharif", "Groundnut Rabi", "Sesame", "Sesame Summer", "Sugarcane", "Sunflower", "Black Gram"]
+    },
+    {
+      "festival_name": "Diwali",
+      "date": "2027-10-29",
+      "high_demand_crops": ["Groundnut", "Groundnut Kharif", "Groundnut Rabi", "Sesame", "Sesame Summer", "Sugarcane", "Sunflower", "Black Gram"]
+    },
+    {
+      "festival_name": "Karthigai Deepam",
+      "date": "2026-11-24",
+      "high_demand_crops": ["Sesame", "Sesame Summer", "Groundnut", "Groundnut Kharif", "Groundnut Rabi", "Black Gram"]
+    },
+    {
+      "festival_name": "Karthigai Deepam",
+      "date": "2027-12-13",
+      "high_demand_crops": ["Sesame", "Sesame Summer", "Groundnut", "Groundnut Kharif", "Groundnut Rabi", "Black Gram"]
+    },
+    {
+      "festival_name": "Christmas",
+      "date": "2026-12-25",
+      "high_demand_crops": ["Maize", "Maize Rabi", "Maize Kharif", "Sunflower", "Vegetables"]
+    },
+    {
+      "festival_name": "Christmas",
+      "date": "2027-12-25",
+      "high_demand_crops": ["Maize", "Maize Rabi", "Maize Kharif", "Sunflower", "Vegetables"]
+    }
+  ]
+}

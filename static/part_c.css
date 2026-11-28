@@ -1,0 +1,405 @@
+/* Uzhavan AI — Part C Global Design System & Winner UI Polish */
+:root {
+  --c-green: #1A7F37;
+  --c-green-dark: #115E28;
+  --c-yellow: #FFC107;
+  --c-cream: #F8F9F0;
+  --c-card: #FFFFFF;
+  --c-shadow: 0 6px 20px rgba(17, 94, 40, 0.08);
+}
+
+body {
+  font-family: 'Poppins', 'Inter', 'Noto Sans Tamil', sans-serif;
+  background-color: var(--c-cream);
+}
+
+[lang="ta"] body, .tamil-big {
+  font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+
+button, .btn-submit, .nav-item, .demand-filter-btn, .water-pill {
+  min-height: 48px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+button:active, .btn-submit:active, .water-pill:active {
+  transform: scale(0.97);
+}
+
+/* Top Language Quick Toggle Pills */
+.lang-pill-group {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.lang-pill-btn {
+  min-height: 36px !important;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.lang-pill-btn.active {
+  background: var(--c-yellow);
+  color: #1B2A1E;
+}
+
+/* C2 Hero Card */
+.c2-hero-card {
+  background: linear-gradient(135deg, #1A7F37 0%, #0F5132 100%);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--c-shadow);
+}
+.c2-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.c2-hero-greeting {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+}
+.c2-hero-farm {
+  font-size: 0.9rem;
+  opacity: 0.92;
+}
+.c2-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.c2-hero-badge {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.demo-mode-btn {
+  background: var(--c-yellow);
+  color: #1B2A1E;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+/* 4 Big Feature Action Cards */
+.c2-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.c2-feature-card {
+  background: var(--c-card);
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--c-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #1E293B;
+}
+.c2-feature-icon {
+  font-size: 1.7rem;
+}
+
+/* Top 3 Crops Horizontal Strip */
+.c2-top3-strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 18px;
+  -webkit-overflow-scrolling: touch;
+}
+.c2-top3-card {
+  min-width: 205px;
+  flex: 1 0 205px;
+  background: var(--c-card);
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid #E2E8F0;
+  box-shadow: var(--c-shadow);
+}
+.c2-top3-title { font-weight: 800; font-size: 1rem; color: var(--c-green); }
+.c2-top3-sub { font-size: 0.84rem; color: #475569; margin-top: 4px; }
+
+/* C3 Sliders & Water Pills */
+.slider-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-range {
+  width: 100%;
+  accent-color: var(--c-green);
+  height: 8px;
+  cursor: pointer;
+}
+.water-pills-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.water-pill {
+  border: 2px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #1E293B;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.water-pill.active {
+  background: var(--c-green);
+  border-color: var(--c-green);
+  color: #FFFFFF;
+}
+
+/* C4 Disease Doctor Camera First */
+.doctor-camera-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border: 2px dashed #1A7F37;
+  border-radius: 16px;
+  background: #F0FDF4;
+  margin-bottom: 12px;
+}
+.doctor-cam-btn {
+  background: var(--c-green);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 24px;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  width: 100%;
+  max-width: 320px;
+}
+.doctor-gallery-btn {
+  background: #FFFFFF;
+  color: var(--c-green);
+  border: 2px solid var(--c-green);
+  border-radius: 12px;
+  padding: 8px 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.doctor-preview-img {
+  max-width: 240px;
+  max-height: 180px;
+  border-radius: 12px;
+  border: 2px solid #1A7F37;
+  object-fit: cover;
+}
+.doctor-solution-box {
+  background: #FFF8E1;
+  border-left: 5px solid var(--c-yellow);
+  padding: 12px;
+  border-radius: 10px;
+  margin: 10px 0;
+  font-weight: 600;
+  color: #3E2723;
+}
+.doctor-conf-bar {
+  width: 100%;
+  height: 10px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 6px 0 12px;
+}
+.doctor-conf-fill {
+  height: 100%;
+  background: var(--c-green);
+}
+
+/* C5 Farm Diary Progress Ring & Vertical Timeline */
+.diary-ring-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.diary-ring-svg {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+}
+.diary-timeline-list {
+  position: relative;
+  padding-left: 22px;
+  border-left: 3px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.diary-timeline-node {
+  position: relative;
+}
+.diary-timeline-dot {
+  position: absolute;
+  left: -31px;
+  top: 16px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #94A3B8;
+  border: 3px solid #FFFFFF;
+}
+.diary-timeline-node.done .diary-timeline-dot { background: var(--c-green); }
+.diary-timeline-node.today .diary-timeline-dot {
+  background: var(--c-yellow);
+  animation: pulseDot 1.5s infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 193, 7, 0); }
+}
+
+/* C6 WhatsApp Chat Polish */
+.chat-msg.user .chat-bubble {
+  background: #DCF8C6 !important;
+  color: #111B21 !important;
+  border-bottom-right-radius: 4px !important;
+}
+.chat-msg.bot .chat-bubble {
+  background: #FFFFFF !important;
+  color: #111B21 !important;
+  border: 1px solid #E2E8F0;
+  border-bottom-left-radius: 4px !important;
+}
+
+/* C8 Toast & Shimmer Skeleton */
+.uzhavan-toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1B5E20;
+  color: #FFFFFF;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  z-index: 9999;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  display: none;
+}
+.skeleton-shimmer {
+  height: 54px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);
+  background-size: 200% 100%;
+  animation: shimmerLoad 1.2s infinite;
+}
+@keyframes shimmerLoad {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Price Range Toggle Badges */
+.price-range-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+.range-toggle-group {
+  display: inline-flex;
+  gap: 4px;
+}
+.range-toggle-btn {
+  min-height: 34px !important;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.range-toggle-btn.active {
+  background: var(--c-green);
+  color: #FFFFFF;
+  border-color: var(--c-green);
+}
+.live-status-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #475569;
+  margin-top: 6px;
+}
+.live-green-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22C55E;
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .c2-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 12px;
+  }
+  .header-actions {
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
+  }
+  .lang-pill-group {
+    display: inline-flex;
+  }
+  .lang-pill-btn {
+    padding: 4px 7px;
+    font-size: 0.72rem;
+    min-height: 30px !important;
+  }
+  .bottom-nav-inner {
+    overflow-x: auto;
+    justify-content: space-between;
+    gap: 2px;
+    padding: 4px;
+  }
+  .bottom-nav .nav-item {
+    min-width: 0;
+    flex: 1 0 auto;
+    padding: 4px 6px;
+    font-size: 0.68rem;
+  }
+}

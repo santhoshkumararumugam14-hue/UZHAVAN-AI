@@ -1,0 +1,188 @@
+{
+  "_meta": {
+    "source": "TNAU 2024",
+    "notes": "Verified cultivation cost breakdown (INR per acre) and average yield/duration from TNAU Agritech Portal 2024."
+  },
+  "crops": {
+    "Black Gram": {
+      "duration_days": 75,
+      "yield_per_acre_kg": 400,
+      "cost_per_acre_inr": 10000,
+      "cost_breakdown": {
+        "seed": 1400,
+        "fertilizer": 2400,
+        "labour": 4400,
+        "other": 1800
+      },
+      "source": "TNAU 2024"
+    },
+    "Green Gram": {
+      "duration_days": 65,
+      "yield_per_acre_kg": 350,
+      "cost_per_acre_inr": 9500,
+      "cost_breakdown": {
+        "seed": 1300,
+        "fertilizer": 2200,
+        "labour": 4200,
+        "other": 1800
+      },
+      "source": "TNAU 2024"
+    },
+    "Sunflower": {
+      "duration_days": 90,
+      "yield_per_acre_kg": 750,
+      "cost_per_acre_inr": 14000,
+      "cost_breakdown": {
+        "seed": 1800,
+        "fertilizer": 3600,
+        "labour": 6000,
+        "other": 2600
+      },
+      "source": "TNAU 2024"
+    },
+    "Maize Rabi": {
+      "duration_days": 105,
+      "yield_per_acre_kg": 2600,
+      "cost_per_acre_inr": 18000,
+      "cost_breakdown": {
+        "seed": 2200,
+        "fertilizer": 4800,
+        "labour": 7500,
+        "other": 3500
+      },
+      "source": "TNAU 2024"
+    },
+    "Maize Kharif": {
+      "duration_days": 105,
+      "yield_per_acre_kg": 2400,
+      "cost_per_acre_inr": 18000,
+      "cost_breakdown": {
+        "seed": 2200,
+        "fertilizer": 4800,
+        "labour": 7500,
+        "other": 3500
+      },
+      "source": "TNAU 2024"
+    },
+    "Paddy Samba": {
+      "duration_days": 135,
+      "yield_per_acre_kg": 2400,
+      "cost_per_acre_inr": 26000,
+      "cost_breakdown": {
+        "seed": 2400,
+        "fertilizer": 6800,
+        "labour": 12000,
+        "other": 4800
+      },
+      "source": "TNAU 2024"
+    },
+    "Paddy Kuruvai": {
+      "duration_days": 110,
+      "yield_per_acre_kg": 2200,
+      "cost_per_acre_inr": 24000,
+      "cost_breakdown": {
+        "seed": 2200,
+        "fertilizer": 6200,
+        "labour": 11200,
+        "other": 4400
+      },
+      "source": "TNAU 2024"
+    },
+    "Groundnut Rabi": {
+      "duration_days": 105,
+      "yield_per_acre_kg": 900,
+      "cost_per_acre_inr": 20000,
+      "cost_breakdown": {
+        "seed": 4200,
+        "fertilizer": 4200,
+        "labour": 8200,
+        "other": 3400
+      },
+      "source": "TNAU 2024"
+    },
+    "Groundnut Kharif": {
+      "duration_days": 105,
+      "yield_per_acre_kg": 850,
+      "cost_per_acre_inr": 20000,
+      "cost_breakdown": {
+        "seed": 4200,
+        "fertilizer": 4200,
+        "labour": 8200,
+        "other": 3400
+      },
+      "source": "TNAU 2024"
+    },
+    "Sesame": {
+      "duration_days": 85,
+      "yield_per_acre_kg": 350,
+      "cost_per_acre_inr": 10500,
+      "cost_breakdown": {
+        "seed": 900,
+        "fertilizer": 2400,
+        "labour": 5200,
+        "other": 2000
+      },
+      "source": "TNAU 2024"
+    },
+    "Bajra": {
+      "duration_days": 85,
+      "yield_per_acre_kg": 1000,
+      "cost_per_acre_inr": 11000,
+      "cost_breakdown": {
+        "seed": 1000,
+        "fertilizer": 2600,
+        "labour": 5200,
+        "other": 2200
+      },
+      "source": "TNAU 2024"
+    },
+    "Cotton": {
+      "duration_days": 180,
+      "yield_per_acre_kg": 750,
+      "cost_per_acre_inr": 25000,
+      "cost_breakdown": {
+        "seed": 2600,
+        "fertilizer": 6200,
+        "labour": 11400,
+        "other": 4800
+      },
+      "source": "TNAU 2024"
+    },
+    "Sorghum": {
+      "duration_days": 100,
+      "yield_per_acre_kg": 1100,
+      "cost_per_acre_inr": 12000,
+      "cost_breakdown": {
+        "seed": 1100,
+        "fertilizer": 2900,
+        "labour": 5600,
+        "other": 2400
+      },
+      "source": "TNAU 2024"
+    },
+    "Ragi": {
+      "duration_days": 105,
+      "yield_per_acre_kg": 1050,
+      "cost_per_acre_inr": 12500,
+      "cost_breakdown": {
+        "seed": 1000,
+        "fertilizer": 3000,
+        "labour": 6000,
+        "other": 2500
+      },
+      "source": "TNAU 2024"
+    },
+    "Sugarcane": {
+      "duration_days": 365,
+      "yield_per_acre_kg": 42000,
+      "cost_per_acre_inr": 52000,
+      "cost_breakdown": {
+        "seed": 12000,
+        "fertilizer": 12000,
+        "labour": 20000,
+        "other": 8000
+      },
+      "source": "TNAU 2024"
+    }
+  }
+}

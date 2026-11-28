@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1A7A2E">
+  <title>Crop Recommendations — Uzhavan AI</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='part_c.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <div class="brand-icon" aria-hidden="true">🌱</div>
+        <div class="brand-text">
+          <h1>Uzhavan AI</h1>
+          <span>Crop &amp; Harvest Intelligence</span>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="lang-btn theme-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode">🌙</button>
+        <a href="/" class="lang-btn">← Edit Details</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="result-page">
+    <div class="container">
+
+      <div class="result-header">
+        <h2>🌾 Recommended {{ season }} Crops for {{ farmer_name }}</h2>
+      </div>
+
+      <!-- Global Fallback Banner -->
+      <div id="global-fallback-banner" class="global-fallback-banner" style="display:{{ 'block' if show_fallback_banner else 'none' }};">
+        ⚠️ Live Data Not Available - Showing Cached/MSP
+      </div>
+
+      <!-- Farm Summary -->
+      <div class="result-summary">
+        <strong>Your Farm Profile</strong>
+        <div class="result-summary-grid">
+          <div class="result-summary-item"><span class="result-summary-label">Location:</span> {{ district }}, {{ state }}</div>
+          <div class="result-summary-item"><span class="result-summary-label">Soil:</span> {{ soil }}</div>
+          <div class="result-summary-item"><span class="result-summary-label">Land Size:</span> {{ acreage }} Acres</div>
+          <div class="result-summary-item"><span class="result-summary-label">Water:</span> {{ water }}</div>
+          <div class="result-summary-item"><span class="result-summary-label">Active Season:</span> {{ season }}</div>
+          <div class="result-summary-item"><span class="result-summary-label">Sowing Date:</span> {{ sowing_date }}</div>
+          <div class="result-summary-item"><span class="result-summary-label">Budget:</span> ₹{{ "{:,.0f}".format(budget) }}</div>
+          {% if prev_crop and prev_crop != 'None' %}
+          <div class="result-summary-item"><span class="result-summary-label">Previous Crop:</span> {{ prev_crop }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Weather Action + Graph 1 -->
+      <div class="intel-box full-span" style="margin-bottom: 20px;">
+        <div class="intel-box-title">
+          <span>⛅ Weather &amp; 7-Day Forecast ({{ district }}, {{ state }})</span>
+          {% if phase_a_weather and phase_a_weather.available %}
+            <span class="intel-label-tag live">{{ phase_a_weather.source }}</span>
+          {% else %}
+            <span class="intel-label-tag unavail">Live Data Not Available</span>
+          {% endif %}
+        </div>
+        {% if phase_a_weather and phase_a_weather.available %}
+          <div>
+            <strong>Today:</strong> {{ phase_a_weather.today_temp_c }} °C · Humidity: {{ phase_a_weather.humidity }}% · Rain Chance: {{ phase_a_weather.rain_pct }}%
+            {% if weather_action.available %}
+              <div style="margin-top:6px; padding:8px 12px; border-radius:8px; background:#E8F5E9; color:#0F3D1A; font-weight:700;">
+                💡 {{ weather_action.advice }}
+              </div>
+            {% endif %}
+            {% if phase_a_weather.delay_sowing_2_days %}
+              <div class="delay-sowing-alert">🚨 Delay Sowing 2 Days (Rain &gt; 60% expected in next 2 days)</div>
+            {% endif %}
+            <div style="height:220px; margin-top:12px;">
+              <canvas id="weatherChart"></canvas>
+            </div>
+          </div>
+          <div class="intel-meta">
+            Source: {{ phase_a_weather.source }} · Fetch Time: {{ phase_a_weather.fetch_time }}
+          </div>
+        {% else %}
+          <div class="unavail-inline">Live Data Not Available - Weather Unavailable</div>
+        {% endif %}
+      </div>
+
+      {% if has_results %}
+        <!-- Filter Toggle + Refresh Mandi Price + Compare Mode Panel -->
+        <div class="demand-filter-bar" role="group" aria-label="Filter recommendations">
+          <button type="button" class="demand-filter-btn active" id="filter-all-btn" onclick="filterCropCards('all')">All Crops ({{ results|length }})</button>
+          <button type="button" class="demand-filter-btn" id="filter-fest-btn" onclick="filterCropCards('festival')">🔥 Festival Demand Only</button>
+          <button type="button" class="demand-filter-btn" id="refresh-mandi-btn" onclick="refreshMandiPrices('{{ district }}')">🔄 Refresh Mandi Price</button>
+        </div>
+        <div id="compare-panel" class="compare-panel" style="display:none;"></div>
+        <div id="festival-empty-notice" class="unavailable-state" style="display:none; margin-bottom:16px;">
+          <div class="unavailable-icon" aria-hidden="true">🎉</div>
+          <h3 class="unavailable-title">No High Festival Demand Crops in Top 5</h3>
+          <p class="unavailable-text">None of the top 5 crops overlap with a high-demand festival window. Switch to "All Crops" to view all matches.</p>
+        </div>
+
+        <!-- PHASE A: SOW -> GROWTH -> HARVEST TIMELINE + 3 INTERACTIVE GRAPHS -->
+        {% set top_crop = results[0] %}
+        <div class="graph-card full-span" style="margin-bottom:20px;">
+          <div class="graph-card-header">
+            <h3>🗓️ Crop Sowing &amp; Harvest Timeline ({{ top_crop.crop_name }})</h3>
+            <span class="timeline-pill">Sow: {{ top_crop.sowing_date }} → Harvest: {{ top_crop.harvest_date }} ({{ top_crop.duration_days }} days)</span>
+          </div>
+          <div class="sow-harvest-bar" role="img" aria-label="Sow, Growth, Harvest timeline">
+            <div class="sh-seg sh-sow">🌱 Sow<br><small>{{ top_crop.sowing_date }}</small></div>
+            <div class="sh-seg sh-growth">🌿 Growth ({{ top_crop.duration_days }} days)<br><small>{{ top_crop.season }} Season</small></div>
+            <div class="sh-seg sh-harv">🌾 Harvest<br><small>{{ top_crop.harvest_date }}</small></div>
+          </div>
+        </div>
+
+        <div class="phase-a-graphs-grid">
+          <!-- GRAPH 2: PRICE TREND + FORECAST -->
+          <div class="graph-card full-span">
+            <div class="graph-card-header">
+              <h3>📈 Mandi Price Trend &amp; 7-Day Forecast</h3>
+              <div class="graph-controls">
+                <select id="ph-crop-select" class="form-select" onchange="loadPriceTrendGraph()" aria-label="Select Crop for Price Trend">
+                  {% for c in results %}
+                    <option value="{{ c.crop_name }}" {% if loop.first %}selected{% endif %}>{{ c.crop_name }}</option>
+                  {% endfor %}
+                  <option value="Sesame">Sesame</option>
+                  <option value="Cotton">Cotton</option>
+                  <option value="Sugarcane">Sugarcane</option>
+                </select>
+                <select id="ph-mandi-select" class="form-select" onchange="loadPriceTrendGraph()" aria-label="Select Mandi for Price Trend">
+                  {% set default_mandi = top_crop.mandi_name %}
+                  {% for m in ['Chengalpattu', 'Ariyalur', 'Thanjavur', 'Erode', 'Madurai', 'Coimbatore', 'Salem', 'Tiruppur', 'Koyambedu', 'Vellore'] %}
+                    <option value="{{ m }}" {% if m == default_mandi %}selected{% endif %}>{{ m }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+            <div class="forecast-warning-box">Forecast - Not Guaranteed - Based on Past Trend Only</div>
+            <div class="price-range-bar">
+              <div class="range-toggle-group" role="group" aria-label="Price history window">
+                <button type="button" class="range-toggle-btn" onclick="setPriceRangeDays(7, this)">7 Days</button>
+                <button type="button" class="range-toggle-btn active" onclick="setPriceRangeDays(30, this)">30 Days</button>
+                <button type="button" class="range-toggle-btn" onclick="setPriceRangeDays(90, this)">90 Days</button>
+              </div>
+              <div class="live-status-meta"><span class="live-green-dot"></span> Updated: 27 Nov 2026 · Source: Agmarknet / Historical Cache</div>
+            </div>
+            <div class="chart-wrap" style="height:260px; margin-top:10px;">
+              <canvas id="priceTrendChart"></canvas>
+            </div>
+            <div id="ph-summary-text" class="graph-summary-line"></div>
+            <div id="ph-forecast-note" class="graph-warn-note"></div>
+          </div>
+
+          <!-- GRAPH 3: PROFIT COMPARISON BAR -->
+          <div class="graph-card">
+            <div class="graph-card-header">
+              <h3>💰 Profit Comparison (₹/Acre)</h3>
+            </div>
+            <div class="chart-wrap" style="height:240px;">
+              <canvas id="profitBarChart"></canvas>
+            </div>
+            <div id="profit-bar-breakdown" class="profit-bar-breakdown"></div>
+          </div>
+
+          <!-- GRAPH 4: COST BREAKDOWN DONUT -->
+          <div class="graph-card">
+            <div class="graph-card-header">
+              <h3>🧾 Cost Breakdown (TNAU 2024)</h3>
+              <select id="cost-crop-select" class="form-select" onchange="renderCostDonutGraph()" aria-label="Select Crop for Cost Breakdown">
+                {% for c in results %}
+                  <option value="{{ loop.index0 }}" {% if loop.first %}selected{% endif %}>{{ c.crop_name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="chart-wrap" style="height:240px;">
+              <canvas id="costDonutChart"></canvas>
+            </div>
+            <div id="cost-donut-details" class="graph-summary-line"></div>
+          </div>
+        </div>
+
+        {% for crop in results %}
+        <article class="crop-card {% if loop.first %}top-pick{% endif %}" data-demand-score="{{ crop.demand_score }}">
+          <div class="score-row">
+            <div class="crop-rank-badge {% if loop.first %}gold{% else %}silver{% endif %}" style="margin-bottom:0;">
+              {% if loop.first %}🏆 #1 Best Match{% else %}#{{ loop.index }} Recommended{% endif %}
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="compare-toggle-btn" data-idx="{{ loop.index0 }}" onclick="toggleCompareCrop({{ loop.index0 }})">⚖️ Compare</button>
+              <span class="score-pill">Final Score: {{ crop.final_score }}/10</span>
+            </div>
+          </div>
+
+          <h3 class="crop-name">{{ crop.crop_name }}</h3>
+          <div class="crop-tags">
+            <span class="crop-tag">🪨 {{ crop.soils_list }}</span>
+            <span class="crop-tag">💧 {{ crop.water_need }} Water</span>
+            <span class="crop-tag">🌦️ {{ crop.season }}</span>
+            <span class="crop-tag">⏱️ {{ crop.duration_days }} Days</span>
+            <span class="crop-tag" style="background:var(--yellow-light); color:#7A4F00;">{{ crop.demand_badge }}</span>
+          </div>
+
+          <!-- Primary + Secondary Score Breakdown -->
+          <div class="intel-box" style="margin-bottom: 14px;">
+            <div class="score-lines">
+              <div class="score-line-primary">
+                <strong>Primary:</strong> Soil {{ crop.soil_score }}/10 · Water {{ crop.water_score }}/10 · Profit {{ crop.profit_score }}/10 = <strong>Primary Score {{ crop.primary_score }}/10</strong>
+              </div>
+              <div class="score-line-secondary">
+                <strong>Secondary:</strong> Festival Demand: {{ crop.festival_label }} = <strong>Demand Score {{ crop.demand_score }}/10</strong>
+              </div>
+            </div>
+            <div style="margin-top:6px; font-size:12.5px; color:var(--gray-600);">
+              {{ crop.why_notes }} · <em>{{ crop.demand_message }}</em>
+            </div>
+          </div>
+
+          <!-- Profit & Live/Cached/MSP Mandi Price Box -->
+          <div class="crop-profit-box">
+            <div class="mandi-price-top">
+              <strong>₹{{ crop.price_used }}/kg — {{ crop.mandi_name }} Mandi</strong>
+              <span class="mandi-status-dot">
+                {% if crop.price_source_code == 'live' %}
+                  <span class="dot-live"></span> Live Today
+                {% elif crop.price_source_code == 'cached' %}
+                  <span class="dot-cached"></span> {{ crop.price_status }}
+                {% else %}
+                  <span class="dot-msp"></span> MSP Price
+                {% endif %}
+              </span>
+            </div>
+            <div class="mandi-trend-line">Price Trend: {{ crop.price_trend }}</div>
+            {% if crop.price_source_code == 'msp' %}
+              <div class="mandi-msp-warn">⚠️ Live price unavailable, profit calculated with MSP</div>
+            {% endif %}
+            <div class="crop-profit-row" style="margin-top:8px;">
+              <span class="crop-profit-label">Expected Yield ({{ crop.acreage }} Acres)</span>
+              <span class="crop-profit-value">{{ "{:,.0f}".format(crop.yield_per_acre * crop.acreage) }} kg</span>
+            </div>
+            <div class="crop-profit-row">
+              <span class="crop-profit-label">Est. Cultivation Cost</span>
+              <span class="crop-profit-value">₹{{ "{:,.0f}".format(crop.total_cost) }}</span>
+            </div>
+            <div class="crop-profit-row">
+              <span class="crop-profit-label">Est. Gross Revenue</span>
+              <span class="crop-profit-value">₹{{ "{:,.0f}".format(crop.gross_revenue) }}</span>
+            </div>
+            <div class="crop-profit-row" style="border-top: 1px solid rgba(26,122,46,.2); padding-top: 8px; margin-top: 4px;">
+              <span class="crop-profit-label"><strong>Est. Net Profit</strong></span>
+              <span class="crop-profit-value profit">₹{{ "{:,.0f}".format(crop.estimated_profit) }}</span>
+            </div>
+          </div>
+          <p class="crop-source">
+            Price Source: {{ crop.price_source }} · Duration Source: {{ crop.duration_source }}
+          </p>
+
+          <!-- 1. Interactive Profit Slider ("What-if Price Simulation") -->
+          {% if crop.yield_per_acre and crop.total_cost and crop.price_per_kg %}
+          <div class="sim-box">
+            <div class="sim-header">
+              <span class="sim-badge" data-rt="simTitle">What-if Price Simulation</span>
+              <span class="sim-ref"><span data-rt="simRefPrice">Reference Price:</span> ₹{{ crop.price_per_kg }}/kg</span>
+            </div>
+            <div class="sim-slider-row">
+              <input
+                type="range"
+                class="sim-slider"
+                min="{{ [1, (crop.price_per_kg * 0.5)|round(1)]|max }}"
+                max="{{ (crop.price_per_kg * 1.6)|round(1) }}"
+                step="0.5"
+                value="{{ crop.price_per_kg }}"
+                data-idx="{{ loop.index0 }}"
+                data-yield-total="{{ crop.yield_per_acre * crop.acreage }}"
+                data-cost="{{ crop.total_cost }}"
+                data-ref-profit="{{ crop.estimated_profit }}"
+                oninput="updateProfitSim(this)"
+                aria-label="What-if price slider for {{ crop.crop_name }}">
+              <span class="sim-price-pill" id="sim-price-val-{{ loop.index0 }}">₹{{ "%.2f"|format(crop.price_per_kg) }} / kg</span>
+            </div>
+            <div class="sim-metrics">
+              <div class="sim-metric">
+                <span data-rt="simRev">Simulated Revenue:</span>
+                <strong id="sim-rev-val-{{ loop.index0 }}">₹{{ "{:,.0f}".format(crop.gross_revenue) }}</strong>
+              </div>
+              <div class="sim-metric">
+                <span data-rt="simProf">Simulated Profit:</span>
+                <strong id="sim-prof-val-{{ loop.index0 }}">₹{{ "{:,.0f}".format(crop.estimated_profit) }}</strong>
+              </div>
+              <div class="sim-metric">
+                <span data-rt="simDiff">Difference:</span>
+                <strong id="sim-diff-val-{{ loop.index0 }}">+₹0</strong>
+              </div>
+            </div>
+            <p class="sim-disclaimer" data-rt="simDisclaimer">This is a planning simulation. Actual future market prices may differ.</p>
+          </div>
+          {% endif %}
+
+          <!-- Unified Single Story Timeline & Harvest Intelligence -->
+          <div class="intel-section">
+            <div class="intel-heading">🔬 Crop Journey Timeline</div>
+
+            {% if crop.sowing_window and crop.harvest_window %}
+            <div class="story-timeline" role="region" aria-label="Crop Journey Timeline">
+              <div class="story-card story-active">
+                <div class="story-title" data-rt="tlSowing">🌱 Sowing Window</div>
+                <div class="story-date">{{ crop.sowing_window }}</div>
+                <div class="story-pill" data-rt="tlCurrent">Current Position: Active Sowing Window</div>
+              </div>
+              <div class="story-arrow" aria-hidden="true">→</div>
+              <div class="story-card">
+                <div class="story-title" data-rt="tlGrowth">🌿 Crop Growth Period</div>
+                <div class="story-date">{{ crop.duration_days }} Days</div>
+                <div class="story-sub">{{ crop.duration_source }}</div>
+              </div>
+              <div class="story-arrow" aria-hidden="true">→</div>
+              <div class="story-card story-harvest">
+                <div class="story-title" data-rt="tlHarvest">🌾 Estimated Harvest Window</div>
+                <div class="story-date">{{ crop.harvest_window }}</div>
+                <div class="story-sub">{{ crop.climate_risk }}</div>
+              </div>
+            </div>
+            {% else %}
+            <div class="unavailable-state" style="padding:16px;">
+              <strong data-rt="tlUnavailable">Crop Journey Data Not Available</strong>
+            </div>
+            {% endif %}
+
+            <div class="intel-grid" style="margin-top: 12px;">
+              <!-- Per-Crop Climate Risk -->
+              <div class="intel-box">
+                <div class="intel-box-title">
+                  <span>🛡️ Climate Risk</span>
+                  <span class="intel-label-tag {% if 'Low' in crop.climate_risk %}live{% else %}unavail{% endif %}">{{ crop.climate_risk }}</span>
+                </div>
+                <div>
+                  <strong>Harvest Window:</strong> {{ crop.harvest_window }}<br>
+                  <strong>Weather Action:</strong> {{ weather_action.advice }}
+                </div>
+              </div>
+
+              <!-- Harvest-Time Weather / Historical Climate -->
+              <div class="intel-box">
+                <div class="intel-box-title">
+                  <span>🌦️ Harvest Climate Outlook</span>
+                </div>
+                {% if crop.weather_outlook.available and crop.weather_outlook.mode == 'live_forecast' %}
+                  <div>
+                    <strong>{{ crop.weather_outlook.label }}</strong><br>
+                    Temp: {{ crop.weather_outlook.avg_tmin_c }}–{{ crop.weather_outlook.avg_tmax_c }} °C · Rain: {{ crop.weather_outlook.total_precip_mm }} mm
+                  </div>
+                {% elif crop.weather_outlook.available and crop.weather_outlook.mode == 'historical_climate' %}
+                  <div>
+                    <strong>5-Yr ({{ crop.weather_outlook.summary_5y.year_range }}):</strong> {{ crop.weather_outlook.summary_5y.avg_rainfall_mm }} mm, {{ crop.weather_outlook.summary_5y.avg_temp_c }} °C<br>
+                    <strong>10-Yr ({{ crop.weather_outlook.summary_10y.year_range }}):</strong> {{ crop.weather_outlook.summary_10y.avg_rainfall_mm }} mm, {{ crop.weather_outlook.summary_10y.avg_temp_c }} °C
+                  </div>
+                  <div class="intel-meta">Source: {{ crop.weather_outlook.source }}</div>
+                {% else %}
+                  <div>{{ crop.weather_outlook.reason }}</div>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- Score Breakdown & Provenance -->
+            <details class="provenance-details">
+              <summary>Why am I seeing this? (Score Formula &amp; Data Provenance)</summary>
+              <table class="provenance-table">
+                <tbody>
+                  {% for row in crop.score_breakdown %}
+                  <tr>
+                    <td>{{ row.component }}</td>
+                    <td>{{ row.value }}</td>
+                    <td>{{ row.source }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </article>
+        {% endfor %}
+      {% else %}
+        <div class="no-results">
+          <div class="no-results-icon">🌱</div>
+          <h3>No Affordable {{ season }} Crops Matched</h3>
+          <p>No {{ season }} crops in {{ state }} fit within your ₹{{ "{:,.0f}".format(budget) }} budget for {{ acreage }} acres. Try increasing your budget or adjusting land size.</p>
+        </div>
+      {% endif %}
+
+      <div class="result-actions-end">
+        {% if has_results %}
+        <form action="/download-pdf" method="POST" style="display:inline-block;">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="pdf-download-btn">📄 Download Crop Plan as PDF</button>
+        </form>
+        {% endif %}
+        <a href="/" class="back-btn">← Back to Edit Details</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">Uzhavan AI</div>
+      <div class="footer-sub">Smart Farming for Every Farmer in India</div>
+      <div class="footer-divider"></div>
+      <div class="footer-copy">© 2026 Uzhavan AI</div>
+    </div>
+  </footer>
+
+  {% include 'components/chatbot.html' %}
+  <script>
+    window.UZHAVAN_RESULTS = {{ results | tojson }};
+    window.UZHAVAN_WEATHER = {{ (phase_a_weather or {}) | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='config.js') }}"></script>
+  <script src="{{ url_for('static', filename='api_client.js') }}"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="{{ url_for('static', filename='result_features.js') }}"></script>
+  <script src="{{ url_for('static', filename='phase_a_graphs.js') }}"></script>
+  <script src="{{ url_for('static', filename='chatbot.js') }}"></script>
+</body>
+</html>

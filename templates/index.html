@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1A7A2E">
+  <meta name="description" content="Uzhavan AI — Smart Crop Recommendation for Every Farmer in India">
+  <title>Uzhavan AI — Smart Crop Recommendation</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/static/images/icon-192.png">
+  <link rel="apple-touch-icon" href="/static/images/icon-192.png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='part_c.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Splash Screen -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-leaf">🌾</div>
+    <div class="splash-logo">Uzhavan AI</div>
+    <div class="splash-sub">Smart Crop Recommendation</div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <div class="brand-icon" aria-hidden="true">🌱</div>
+        <div class="brand-text">
+          <h1 id="brand-title">உழவன் AI</h1>
+          <span id="brand-sub">ஸ்மார்ட் பயிர் பரிந்துரை</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-pill-group" role="group" aria-label="Quick Language Toggle">
+          <button type="button" class="lang-pill-btn active" data-qlang="Tamil" onclick="setQuickLang('Tamil')">Tamil</button>
+          <button type="button" class="lang-pill-btn" data-qlang="Tanglish" onclick="setQuickLang('Tanglish')">Tanglish</button>
+          <button type="button" class="lang-pill-btn" data-qlang="English" onclick="setQuickLang('English')">English</button>
+        </div>
+        <button type="button" class="lang-btn theme-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark Mode" title="Toggle Dark Mode">🌙</button>
+        <div class="lang-wrap">
+          <button type="button" class="lang-btn" onclick="toggleLangDropdown()" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="lang-current">தமிழ்</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+          <div class="lang-dropdown" id="lang-dropdown" role="menu">
+            <button type="button" data-lang="தமிழ்" onclick="setLang('தமிழ்')" role="menuitem">தமிழ்</button>
+            <button type="button" data-lang="English" onclick="setLang('English')" role="menuitem">English</button>
+            <button type="button" data-lang="हिन्दी" onclick="setLang('हिन्दी')" role="menuitem">हिन्दी</button>
+            <button type="button" data-lang="తెలుగు" onclick="setLang('తెలుగు')" role="menuitem">తెలుగు</button>
+            <button type="button" data-lang="മലയാളം" onclick="setLang('മലയാളം')" role="menuitem">മലയാളം</button>
+            <button type="button" data-lang="ಕನ್ನಡ" onclick="setLang('ಕನ್ನಡ')" role="menuitem">ಕನ್ನಡ</button>
+          </div>
+        </div>
+        {% if current_farmer %}
+          <a href="/profile" class="lang-btn auth-pill" title="Farmer Profile">👤 {{ current_farmer.full_name.split()[0] }}</a>
+        {% else %}
+          <a href="/login" class="lang-btn auth-pill" id="nav-login-btn">🔑 Login</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- TAB 1: HOME -->
+    <div id="section-home" class="tab-section active">
+
+      <!-- Asymmetric Hero -->
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <div class="hero-badge" id="hero-badge">🌾 இந்திய விவசாயிகளுக்காக உருவாக்கப்பட்டது</div>
+            <h2 id="hero-title">சிறப்பாக விளைவிங்க. நல்லா சம்பாதிங்க.</h2>
+            <p id="hero-desc">உங்க நிலம், பருவம், தண்ணீர் வசதி, பட்ஜெட்டுக்கு ஏத்த சரியான பயிரை கண்டுபிடிங்க.</p>
+            <a href="#form-section" class="hero-cta" id="hero-cta">பயிர் பரிந்துரை பெறுங்கள் 🌾</a>
+          </div>
+          <div class="hero-visual">
+            <img
+              src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
+              alt="Indian farmland at sunrise"
+              class="hero-img"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="hero-img-fallback" style="display:none;" aria-hidden="true">🌾</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="features">
+        <div class="container">
+          <h2 class="features-title" id="feat-title">உழவன் AI எப்படி உதவுகிறது</h2>
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">🌱</div>
+              <h3 id="feat1-title">சரியான பயிர் தேர்வு</h3>
+              <p id="feat1-desc">உங்க மண், ஈரப்பதம், காலநிலைக்கு பொருத்தமான பயிர்களை கண்டுபிடிங்க.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">💰</div>
+              <h3 id="feat2-title">லாபக் கணக்கு</h3>
+              <p id="feat2-desc">சாகுபடி செலவு, வருவாய், நிகர லாபத்தை முன்கூட்டியே தெரிஞ்சுக்கோங்க.</p>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">📈</div>
+              <h3 id="feat3-title">மண்டி விலை</h3>
+              <p id="feat3-desc">சந்தை விலை போக்கு, தேவை நிலவரம் பத்தி தெரிஞ்சுக்கோங்க.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Torn-Paper Info Banner -->
+      <div class="container">
+        <div id="price-alert-banner" class="price-alert-banner" style="display:none;"></div>
+
+        <!-- C2: HERO CARD + DEMO MODE + 4 FEATURE CARDS + TOP 3 CROPS -->
+        <div id="c2-hero-card" class="c2-hero-card">
+          <div class="c2-hero-top">
+            <div>
+              <h2 class="c2-hero-greeting" id="c2-hero-greeting" data-base-name="{{ current_farmer.full_name.split()[0] if current_farmer else 'Murugan' }}">
+                Vanakkam {{ current_farmer.full_name.split()[0] if current_farmer else 'Murugan' }}! 👋
+              </h2>
+              <div class="c2-hero-farm">🌾 Chengalpattu · 2.5 Acre · Clay Soil</div>
+            </div>
+            <button type="button" class="demo-mode-btn" id="demo-mode-btn" onclick="runDemoMode()">
+              🎯 Demo Mode - For Judges
+            </button>
+          </div>
+          <div class="c2-hero-badges">
+            <span class="c2-hero-badge" id="c2-hero-weather">⛅ Loading Weather...</span>
+            <span class="c2-hero-badge" id="c2-hero-price">📈 Black Gram ₹74/kg</span>
+          </div>
+        </div>
+
+        <div class="c2-feature-grid">
+          <button type="button" class="c2-feature-card" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">
+            <span class="c2-feature-icon">🌾</span>
+            <span>Get Crop Suggestion</span>
+          </button>
+          <button type="button" class="c2-feature-card" onclick="switchSection('doctor')">
+            <span class="c2-feature-icon">📸</span>
+            <span>Disease Doctor</span>
+          </button>
+          <button type="button" class="c2-feature-card" onclick="switchSection('diary')">
+            <span class="c2-feature-icon">📓</span>
+            <span>My Farm Diary</span>
+          </button>
+          <button type="button" class="c2-feature-card" onclick="if(typeof toggleChatPanel==='function'){toggleChatPanel();}else{document.getElementById('chat-fab')?.click();}">
+            <span class="c2-feature-icon">💬</span>
+            <span>Ask Chatbot (Tamil)</span>
+          </button>
+        </div>
+
+        <div class="c2-top3-strip" aria-label="Top 3 Crops For You">
+          <div class="c2-top3-card">
+            <div class="c2-top3-title">🥇 Black Gram (உளுந்து)</div>
+            <div class="c2-top3-sub">Est. Profit ₹19,600/ac · MSP ₹74/kg · 75 Days</div>
+          </div>
+          <div class="c2-top3-card">
+            <div class="c2-top3-title">🥈 Green Gram (பாசிப்பயறு)</div>
+            <div class="c2-top3-sub">Est. Profit ₹20,887/ac · MSP ₹86.82/kg · 65 Days</div>
+          </div>
+          <div class="c2-top3-card">
+            <div class="c2-top3-title">🥉 Sunflower (சூரியகாந்தி)</div>
+            <div class="c2-top3-sub">Est. Profit ₹40,600/ac · MSP ₹72.80/kg · 90 Days</div>
+          </div>
+        </div>
+
+        <div class="info-banner">
+          <p class="info-banner-text" id="info-banner-text">
+            💡 இது ICAR மற்றும் மாநில வேளாண் பல்கலைக்கழக தரவுகளை அடிப்படையாகக் கொண்டது.
+          </p>
+        </div>
+      </div>
+
+      <!-- Farmer Form Section -->
+      <section class="form-section" id="form-section">
+        <div class="container">
+          <div class="form-wrapper">
+            <div class="form-header">
+              <span class="form-badge" id="form-badge">பண்ணை விவரங்கள்</span>
+              <h2 id="form-title">உங்க பண்ணை விவரங்களை சொல்லுங்க</h2>
+              <p id="form-desc">தனிப்பயனாக்கப்பட்ட பயிர் பரிந்துரைக்கு உங்க விவரங்களை உள்ளிடுங்க.</p>
+            </div>
+
+            <form action="/predict" method="POST" onsubmit="return validateForm(event)" novalidate>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+              <!-- 1. Farmer Name + Voice -->
+              <div class="form-group">
+                <label class="form-label" for="farmer-name">
+                  <span class="form-label-icon" aria-hidden="true">👨‍🌾</span>
+                  <span id="lbl-name">விவசாயி பெயர்</span>
+                </label>
+                <div class="input-with-voice">
+                  <input type="text" id="farmer-name" name="farmerName" class="form-input" placeholder="உதா: ராமேஷ் குமார்" value="{{ current_farmer.full_name if current_farmer else '' }}" required>
+                  <button type="button" id="voice-btn" class="voice-btn" aria-label="Voice input">🎤</button>
+                </div>
+              </div>
+
+              <!-- 2. State -->
+              <div class="form-group">
+                <label class="form-label" for="state-select">
+                  <span class="form-label-icon" aria-hidden="true">🗺️</span>
+                  <span id="lbl-state">மாநிலம்</span>
+                </label>
+                <div class="select-wrap">
+                  <select id="state-select" name="state" class="form-select" onchange="updateDistricts(this.value)" required>
+                    <option value="Tamil Nadu" selected>Tamil Nadu</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="West Bengal">West Bengal</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="Bihar">Bihar</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 3. Searchable District -->
+              <div class="form-group">
+                <label class="form-label" for="district-search">
+                  <span class="form-label-icon" aria-hidden="true">📍</span>
+                  <span id="lbl-district">மாவட்டம்</span>
+                </label>
+                <div class="district-search-wrap">
+                  <span class="district-search-icon" aria-hidden="true">🔍</span>
+                  <input type="text" id="district-search" class="district-search-input" placeholder="மாவட்டம் தேடுங்கள்..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="district-list">
+                  <div class="district-list" id="district-list" role="listbox"></div>
+                </div>
+                <input type="hidden" id="district-hidden" name="district" required>
+                <div class="district-selected-display" id="district-selected-display"></div>
+                <div id="district-info-card" class="district-info-card" style="display:none;"></div>
+                <div id="home-weather-card" class="home-weather-card" style="display:none;"></div>
+              </div>
+
+              <!-- 4. Soil Type (Visual Soil Photo Cards) -->
+              <div class="form-group">
+                <span class="form-label">
+                  <span class="form-label-icon" aria-hidden="true">🪨</span>
+                  <span id="lbl-soil">மண் வகை</span>
+                </span>
+                <div class="soil-cards-grid" role="radiogroup" aria-labelledby="lbl-soil">
+                  <label class="soil-card-item">
+                    <input type="radio" name="soilType" value="Black">
+                    <span class="soil-card-box">
+                      <img src="{{ url_for('static', filename='images/soil/black.jpg') }}" alt="Black Soil" class="soil-card-img" loading="lazy">
+                      <span class="soil-card-info">
+                        <span class="soil-card-title" id="soil-black-t">கரிசல் மண்</span>
+                        <span class="soil-card-helper" id="soil-black-h">ஈரப்பதம் தக்கவைக்கும் (பருத்தி, சோயா)</span>
+                      </span>
+                    </span>
+                  </label>
+                  <label class="soil-card-item">
+                    <input type="radio" name="soilType" value="Red">
+                    <span class="soil-card-box">
+                      <img src="{{ url_for('static', filename='images/soil/red.jpg') }}" alt="Red Soil" class="soil-card-img" loading="lazy">
+                      <span class="soil-card-info">
+                        <span class="soil-card-title" id="soil-red-t">செம்மண்</span>
+                        <span class="soil-card-helper" id="soil-red-h">நல்ல வடிகால் (நிலக்கடலை, சிறுதானியம்)</span>
+                      </span>
+                    </span>
+                  </label>
+                  <label class="soil-card-item">
+                    <input type="radio" name="soilType" value="Sandy">
+                    <span class="soil-card-box">
+                      <img src="{{ url_for('static', filename='images/soil/sandy.jpg') }}" alt="Sandy Soil" class="soil-card-img" loading="lazy">
+                      <span class="soil-card-info">
+                        <span class="soil-card-title" id="soil-sandy-t">மணல் மண்</span>
+                        <span class="soil-card-helper" id="soil-sandy-h">வேகமாக வடிகால் (தென்னை, கம்பு)</span>
+                      </span>
+                    </span>
+                  </label>
+                  <label class="soil-card-item">
+                    <input type="radio" name="soilType" value="Clay" checked>
+                    <span class="soil-card-box">
+                      <img src="{{ url_for('static', filename='images/soil/clay.jpg') }}" alt="Clay Soil" class="soil-card-img" loading="lazy">
+                      <span class="soil-card-info">
+                        <span class="soil-card-title" id="soil-clay-t">களிமண்</span>
+                        <span class="soil-card-helper" id="soil-clay-h">அதிக நீர் பிடிப்பு (நெல், வாழை)</span>
+                      </span>
+                    </span>
+                  </label>
+                  <label class="soil-card-item">
+                    <input type="radio" name="soilType" value="Loamy">
+                    <span class="soil-card-box">
+                      <img src="{{ url_for('static', filename='images/soil/loamy.jpg') }}" alt="Loamy Soil" class="soil-card-img" loading="lazy">
+                      <span class="soil-card-info">
+                        <span class="soil-card-title" id="soil-loamy-t">வண்டல் மண்</span>
+                        <span class="soil-card-helper" id="soil-loamy-h">வளமான மண் (கோதுமை, கரும்பு, காய்கறி)</span>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 5. Land Size (Slider + Number) -->
+              <div class="form-group">
+                <label class="form-label" for="land-num">
+                  <span class="form-label-icon" aria-hidden="true">📐</span>
+                  <span id="lbl-land">நிலத்தின் அளவு</span>
+                </label>
+                <div class="slider-group">
+                  <div class="slider-display"><span id="land-display">2.5</span> <span id="unit-acre" style="font-size:16px;font-weight:500;">ஏக்கர்</span></div>
+                  <div class="slider-row">
+                    <input type="range" id="land-slider" class="slider-input" min="0.5" max="50" step="0.5" value="2.5" aria-label="Land size slider">
+                    <input type="number" id="land-num" name="landSize" class="slider-num" min="0.5" max="50" step="0.5" value="2.5" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 6. Water Level -->
+              <div class="form-group">
+                <span class="form-label">
+                  <span class="form-label-icon" aria-hidden="true">💧</span>
+                  <span id="lbl-water">நீர் வசதி</span>
+                </span>
+                <div class="card-select" role="radiogroup" aria-labelledby="lbl-water">
+                  <label class="card-select-item">
+                    <input type="radio" name="waterLevel" value="Low">
+                    <span class="card-select-label">
+                      <span class="card-select-icon" aria-hidden="true">💧</span>
+                      <span class="card-select-text" id="water-low-t">குறைவு</span>
+                    </span>
+                  </label>
+                  <label class="card-select-item">
+                    <input type="radio" name="waterLevel" value="Medium" checked>
+                    <span class="card-select-label">
+                      <span class="card-select-icon" aria-hidden="true">💦</span>
+                      <span class="card-select-text" id="water-med-t">நடுத்தரம்</span>
+                    </span>
+                  </label>
+                  <label class="card-select-item">
+                    <input type="radio" name="waterLevel" value="High">
+                    <span class="card-select-label">
+                      <span class="card-select-icon" aria-hidden="true">🌊</span>
+                      <span class="card-select-text" id="water-high-t">அதிகம்</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 7. Season -->
+              <div class="form-group">
+                <span class="form-label">
+                  <span class="form-label-icon" aria-hidden="true">🌦️</span>
+                  <span id="lbl-season">பருவம்</span>
+                </span>
+                <div class="card-select" role="radiogroup" aria-labelledby="lbl-season">
+                  <label class="card-select-item">
+                    <input type="radio" name="season" value="Kharif" checked>
+                    <span class="card-select-label">
+                      <span class="card-select-icon" aria-hidden="true">🌧️</span>
+                      <span class="card-select-text" id="season-kharif-t">காரிஃப்</span>
+                    </span>
+                  </label>
+                  <label class="card-select-item">
+                    <input type="radio" name="season" value="Rabi">
+                    <span class="card-select-label">
+                      <span class="card-select-icon" aria-hidden="true">❄️</span>
+                      <span class="card-select-text" id="season-rabi-t">ரபி</span>
+                    </span>
+                  </label>
+                  <label class="card-select-item">
+                    <input type="radio" name="season" value="Summer">
+                    <span class="card-select-label">
+                      <span class="card-select-icon" aria-hidden="true">☀️</span>
+                      <span class="card-select-text" id="season-summer-t">கோடை</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 7b. Sowing Date -->
+              <div class="form-group">
+                <label class="form-label" for="sowing-date">
+                  <span class="form-label-icon" aria-hidden="true">📅</span>
+                  <span id="lbl-sowing">விதைப்பு தேதி</span>
+                </label>
+                <input type="date" id="sowing-date" name="sowingDate" class="form-input" value="{{ today_iso }}" required>
+              </div>
+
+              <!-- 8. Budget (Slider + Number) -->
+              <div class="form-group">
+                <label class="form-label" for="budget-input">
+                  <span class="form-label-icon" aria-hidden="true">₹</span>
+                  <span id="lbl-budget">பட்ஜெட்</span>
+                </label>
+                <div class="slider-group">
+                  <div class="slider-display" id="budget-display">₹35,000</div>
+                  <div class="slider-row">
+                    <input type="range" id="budget-slider" class="slider-input" min="1000" max="500000" step="1000" value="35000" aria-label="Budget slider">
+                    <input type="number" id="budget-input" name="budget" class="slider-num" min="1000" max="500000" step="500" value="35000" placeholder="35000" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 9. Previous Crop (Optional) -->
+              <div class="form-group">
+                <label class="form-label" for="prev-crop-select">
+                  <span class="form-label-icon" aria-hidden="true">🌿</span>
+                  <span id="lbl-prev-crop">முந்தைய பயிர்</span>
+                  <span class="form-label-opt" id="opt-optional">(விருப்பத்திற்குரியது)</span>
+                </label>
+                <div class="select-wrap">
+                  <select id="prev-crop-select" name="previousCrop" class="form-select">
+                    <option value="None" id="prev-none">எதுவுமில்லை / தரிசு</option>
+                    <option value="Paddy" id="prev-paddy">நெல்</option>
+                    <option value="Wheat" id="prev-wheat">கோதுமை</option>
+                    <option value="Cotton" id="prev-cotton">பருத்தி</option>
+                    <option value="Sugarcane" id="prev-sugarcane">கரும்பு</option>
+                    <option value="Other" id="prev-other">வேறு</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Validation Message -->
+              <div class="validation-msg" id="validation-msg" role="alert">
+                <span aria-hidden="true">⚠️</span>
+                <span></span>
+              </div>
+
+              <!-- Submit Button -->
+              <button type="submit" class="submit-btn" id="submit-btn">
+                <span class="submit-text" id="submit-text">🌾 சிறந்த பயிர்களைப் பரிந்துரைக்கவும்</span>
+                <span class="submit-spinner" aria-hidden="true"></span>
+              </button>
+
+              <p class="trust-note" id="trust-note">
+                உங்க பகுதியின் வேளாண் காலநிலை அடிப்படையில் AI பகுப்பாய்வு. கட்டணம் இல்லை.
+              </p>
+
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: MANDI -->
+    <div id="section-mandi" class="tab-section">
+      <div class="container">
+        <h2 class="features-title" id="mandi-title">மண்டி விலைகள்</h2>
+        <div id="mandi-live-box" class="unavailable-state">
+          <div class="unavailable-icon" aria-hidden="true">📊</div>
+          <h3 class="unavailable-title" id="mandi-unavail-title">Official Mandi Data Unavailable</h3>
+          <p class="unavailable-text" id="mandi-unavail-desc">Please try again later.</p>
+          <button type="button" class="unavailable-btn" onclick="retryMandiCheck()">
+            <span>🔄</span>
+            <span id="mandi-retry-btn">Retry</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: WEATHER -->
+    <div id="section-weather" class="tab-section">
+      <div class="container">
+        <h2 class="features-title" id="weather-title">வானிலை நிலவரம்</h2>
+        <div id="weather-live-box" class="unavailable-state">
+          <div class="unavailable-icon" aria-hidden="true">⛅</div>
+          <h3 class="unavailable-title" id="weather-unavail-title">Select District for Live Weather</h3>
+          <p class="unavailable-text" id="weather-unavail-desc">Select a state and district on the Home tab to load live 7-day Open-Meteo forecast.</p>
+          <button type="button" class="unavailable-btn" onclick="switchSection('home')">
+            <span>🌾</span>
+            <span>Go to Crop Recommendation</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: DISTRICT DATA (All States) -->
+    <div id="section-districts" class="tab-section">
+      <div class="container">
+        <h2 class="features-title" id="dist-data-title">District Data (All States)</h2>
+        <div class="form-row" style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+          <div class="select-wrap" style="min-width:200px; flex:1;">
+            <select id="dist-state-filter" class="form-select" onchange="filterTnDistricts()" aria-label="Filter by State">
+              <option value="ALL">All States</option>
+            </select>
+          </div>
+          <div style="flex:2; min-width:220px;">
+            <input type="text" id="tn-dist-search" class="form-input" placeholder="Search district or state (e.g. Ariyalur, Pune, Mysuru)..." oninput="filterTnDistricts()">
+          </div>
+        </div>
+        <div id="tn-dist-table-wrap" class="tn-dist-table-wrap"></div>
+        <details class="provenance-details" style="margin-top:16px;">
+          <summary>Official Data Sources &amp; Methodology</summary>
+          <div id="tn-dist-sources" style="margin-top:8px; font-size:12.5px; line-height:1.5;"></div>
+        </details>
+      </div>
+    </div>
+
+    <!-- TAB 6: MY FARM DIARY (Feature B1) -->
+    <div id="section-diary" class="tab-section">
+      <div class="container">
+        <h2 class="features-title">📒 My Farm Diary</h2>
+        <div id="diary-farm-meta" class="graph-summary-line" style="margin-bottom:12px;"></div>
+        <div class="graph-card" style="margin-bottom:16px;">
+          <div class="graph-card-header">
+            <strong id="diary-progress-text">Crop 0% Complete</strong>
+          </div>
+          <div class="diary-progress-track">
+            <div id="diary-progress-fill" class="diary-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+        <div id="diary-tasks-wrap" class="diary-tasks-wrap"></div>
+      </div>
+    </div>
+
+    <!-- TAB 7: DISEASE DOCTOR (Feature B2 + C4 Camera First) -->
+    <div id="section-doctor" class="tab-section">
+      <div class="container">
+        <h2 class="features-title">🩺 Disease Doctor</h2>
+        <div class="graph-card" style="margin-bottom:16px;">
+          <div class="doctor-camera-hero">
+            <input type="file" id="disease-photo-input" style="display:none;" accept="image/*" onchange="handleDoctorFileSelected()">
+            <button type="button" class="doctor-cam-btn" onclick="triggerDoctorCamera(true)">
+              📸 Take Photo of Leaf
+            </button>
+            <button type="button" class="doctor-gallery-btn" onclick="triggerDoctorCamera(false)">
+              📁 Upload from Gallery
+            </button>
+            <img id="doctor-photo-preview" class="doctor-preview-img" alt="Leaf preview" style="display:none;">
+          </div>
+          <div id="doctor-status-msg" style="margin-top:10px;"></div>
+        </div>
+
+        <div id="symptom-checker-box" class="graph-card" style="margin-bottom:16px;">
+          <h3 style="margin-top:0;">🌿 Symptom Checker (TNAU 12-Disease Guide)</h3>
+          <div class="form-row" style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+            <div class="form-group" style="flex:1; min-width:180px;">
+              <label class="form-label" for="symp-yellow">1. Leaf yellow ah? (இலை மஞ்சளாக உள்ளதா?)</label>
+              <select id="symp-yellow" class="form-select">
+                <option value="yes">Yes (ஆம்)</option>
+                <option value="no">No (இல்லை)</option>
+              </select>
+            </div>
+            <div class="form-group" style="flex:1; min-width:180px;">
+              <label class="form-label" for="symp-spots">2. Pulli irukka? (இலையில் புள்ளிகள் உள்ளதா?)</label>
+              <select id="symp-spots" class="form-select">
+                <option value="no">No (இல்லை)</option>
+                <option value="yes">Yes (ஆம்)</option>
+              </select>
+            </div>
+            <div class="form-group" style="flex:1; min-width:180px;">
+              <label class="form-label" for="symp-crop">Crop (பயிர்)</label>
+              <select id="symp-crop" class="form-select">
+                <option value="Black Gram">Black Gram</option>
+                <option value="Paddy">Paddy</option>
+                <option value="Groundnut">Groundnut</option>
+                <option value="Tomato">Tomato</option>
+                <option value="Cotton">Cotton</option>
+                <option value="Banana">Banana</option>
+                <option value="Maize">Maize</option>
+                <option value="Chilli">Chilli</option>
+                <option value="Sugarcane">Sugarcane</option>
+                <option value="Sunflower">Sunflower</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn-submit" style="width:auto; padding:10px 20px;" onclick="runSymptomChecker()">
+            🩺 Check Symptoms
+          </button>
+        </div>
+
+        <div id="doctor-result-card" class="graph-card" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 8: FERTILIZER CALCULATOR (Feature B3) -->
+    <div id="section-fertilizer" class="tab-section">
+      <div class="container">
+        <h2 class="features-title">🧪 Fertilizer Calculator (TNAU 2024)</h2>
+        <div class="graph-card" style="margin-bottom:16px;">
+          <div class="form-row" style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+            <div class="form-group" style="flex:1; min-width:180px;">
+              <label class="form-label" for="fert-crop-select">Crop</label>
+              <select id="fert-crop-select" class="form-select" onchange="this.dataset.userEdited='1'; calculateFertilizerUI();">
+                <option value="Black Gram">Black Gram</option>
+                <option value="Green Gram">Green Gram</option>
+                <option value="Paddy Samba">Paddy Samba</option>
+                <option value="Paddy Kuruvai">Paddy Kuruvai</option>
+                <option value="Groundnut Rabi">Groundnut Rabi</option>
+                <option value="Maize Rabi">Maize Rabi</option>
+                <option value="Sunflower">Sunflower</option>
+                <option value="Cotton">Cotton</option>
+                <option value="Sugarcane">Sugarcane</option>
+              </select>
+            </div>
+            <div class="form-group" style="flex:1; min-width:140px;">
+              <label class="form-label" for="fert-acres-input">Land (Acres)</label>
+              <input type="number" step="0.1" min="0.1" id="fert-acres-input" class="form-input" value="2.5" oninput="this.dataset.userEdited='1';">
+            </div>
+            <div class="form-group" style="flex:1; min-width:160px;">
+              <label class="form-label" for="fert-district-input">District</label>
+              <input type="text" id="fert-district-input" class="form-input" value="Chengalpattu" oninput="this.dataset.userEdited='1';">
+            </div>
+          </div>
+          <button type="button" class="btn-submit" style="width:auto; padding:10px 20px;" onclick="calculateFertilizerUI()">
+            🧮 Calculate NPK &amp; Cost
+          </button>
+        </div>
+
+        <div class="phase-a-graphs-grid">
+          <div class="graph-card">
+            <div id="fert-table-wrap"></div>
+          </div>
+          <div class="graph-card">
+            <h3 style="margin-top:0;">Fertilizer Cost Split</h3>
+            <div class="chart-wrap" style="height:220px;">
+              <canvas id="fertDonutChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: HISTORY (Shown only when logged in) -->
+    {% if current_farmer %}
+    <div id="section-history" class="tab-section">
+      <div class="container">
+        <h2 class="features-title" id="history-title">உங்கள் முந்தைய தேடல்கள்</h2>
+        {% if farmer_history %}
+          <div class="history-list">
+            {% for h in farmer_history %}
+            <div class="history-card">
+              <div class="history-card-header">
+                <span class="history-card-name">{{ h.top_crop or 'Crop Query' }} — {{ h.district }}, {{ h.state }}</span>
+                <span class="history-card-date">{{ h.created_at }}</span>
+              </div>
+              <div class="history-card-detail">
+                {{ h.soil }} · {{ h.season }} · {{ h.acreage }} Acres · ₹{{ "{:,.0f}".format(h.budget) }}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div id="history-empty" class="unavailable-state">
+            <div class="unavailable-icon" aria-hidden="true">📋</div>
+            <h3 class="unavailable-title" id="history-empty-title">இதுவரை எந்த பயிர் பரிந்துரையும் கோரப்படவில்லை.</h3>
+            <p class="unavailable-text" id="history-empty-desc">நீங்கள் பயிர் பரிந்துரை பெற்ற பிறகு, உங்கள் தேடல்கள் இங்கே தோன்றும்.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand" id="footer-brand">Uzhavan AI</div>
+      <div class="footer-sub" id="footer-sub">Smart Farming for Every Farmer in India</div>
+      <a href="tel:18001801551" class="footer-helpline">
+        <span aria-hidden="true">📞</span>
+        <span id="footer-helpline-label">கிசான் உதவி எண்</span>: 1800-180-1551
+      </a>
+      <div class="footer-divider"></div>
+      <div class="footer-copy" id="footer-copy">© 2026 Uzhavan AI</div>
+    </div>
+  </footer>
+
+  <!-- Fixed Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-item active" id="nav-home" onclick="switchSection('home')">
+        <span class="nav-item-icon" aria-hidden="true">🏠</span>
+        <span id="nav-home-label">முகப்பு</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-mandi" onclick="switchSection('mandi')">
+        <span class="nav-item-icon" aria-hidden="true">📈</span>
+        <span id="nav-mandi-label">மண்டி</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-weather" onclick="switchSection('weather')">
+        <span class="nav-item-icon" aria-hidden="true">⛅</span>
+        <span id="nav-weather-label">வானிலை</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-districts" onclick="switchSection('districts')">
+        <span class="nav-item-icon" aria-hidden="true">🗺️</span>
+        <span id="nav-districts-label">District Data</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-diary" onclick="switchSection('diary')">
+        <span class="nav-item-icon" aria-hidden="true">📒</span>
+        <span>Diary</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-doctor" onclick="switchSection('doctor')">
+        <span class="nav-item-icon" aria-hidden="true">🩺</span>
+        <span>Doctor</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-fertilizer" onclick="switchSection('fertilizer')">
+        <span class="nav-item-icon" aria-hidden="true">🧪</span>
+        <span>Fertilizer</span>
+      </button>
+      <button type="button" class="nav-item" id="nav-chat" onclick="if(typeof toggleChatPanel==='function'){toggleChatPanel();}else{document.getElementById('chat-fab')?.click();}">
+        <span class="nav-item-icon" aria-hidden="true">💬</span>
+        <span>Chat</span>
+      </button>
+      {% if current_farmer %}
+      <button type="button" class="nav-item" id="nav-history" onclick="switchSection('history')">
+        <span class="nav-item-icon" aria-hidden="true">🕘</span>
+        <span id="nav-history-label">வரலாறு</span>
+      </button>
+      {% endif %}
+    </div>
+  </nav>
+
+  <div id="uzhavan-toast" class="uzhavan-toast" role="status" aria-live="polite"></div>
+  {% include 'components/chatbot.html' %}
+  <script src="{{ url_for('static', filename='config.js') }}"></script>
+  <script src="{{ url_for('static', filename='api_client.js') }}"></script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="{{ url_for('static', filename='phase_b.js') }}"></script>
+  <script src="{{ url_for('static', filename='part_c.js') }}"></script>
+  <script src="{{ url_for('static', filename='chatbot.js') }}"></script>
+</body>
+</html>

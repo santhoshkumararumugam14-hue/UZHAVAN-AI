@@ -1,0 +1,36 @@
+{
+  "_meta": {
+    "source": "ICAR-IIRR & TNAU Agritech Portal Crop Rotation Guidelines",
+    "source_date": "2024-06"
+  },
+  "rotations": [
+    {
+      "previous_crop": "Paddy",
+      "recommended_next": ["Black Gram", "Green Gram", "Sesame"],
+      "reason": "Rice-fallow pulses (Black Gram / Green Gram) utilize residual soil moisture after Paddy harvest and mature in 65–70 days.",
+      "nitrogen_note": "Pulses fix atmospheric nitrogen in root nodules, helping restore soil fertility after heavy-feeding Paddy (TNAU Agritech Portal).",
+      "source": "TNAU Rice-Fallow Pulse Package of Practices"
+    },
+    {
+      "previous_crop": "Wheat",
+      "recommended_next": ["Green Gram Summer", "Maize Kharif", "Soybean"],
+      "reason": "Short-duration summer Green Gram or Kharif legumes break cereal-cereal pest cycles after Wheat.",
+      "nitrogen_note": "Legume rotation improves soil organic matter and nitrogen availability (ICAR-IIWBR).",
+      "source": "ICAR-IIWBR Cropping Systems Guide"
+    },
+    {
+      "previous_crop": "Cotton",
+      "recommended_next": ["Sorghum", "Maize Kharif", "Groundnut Kharif"],
+      "reason": "Rotating deep-rooted Cotton with cereals or Groundnut breaks bollworm and wilt cycles.",
+      "nitrogen_note": "Groundnut rotation adds residual nitrogen for the following season (ICAR-CICR).",
+      "source": "ICAR-CICR Crop Rotation Advisory"
+    },
+    {
+      "previous_crop": "Sugarcane",
+      "recommended_next": ["Black Gram", "Green Gram", "Groundnut Rabi"],
+      "reason": "After ratoon Sugarcane, short-duration pulses help rebuild soil tilth and break root-borer buildup.",
+      "nitrogen_note": "Pulse intercropping/rotation supports soil nitrogen recovery (ICAR-SBI).",
+      "source": "ICAR-SBI Sugarcane Cropping Systems"
+    }
+  ]
+}

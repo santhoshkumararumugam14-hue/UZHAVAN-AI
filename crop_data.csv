@@ -1,0 +1,16 @@
+crop_name,suitable_states,soil_type,water_need,season,duration_days,duration_source,cost_per_acre_inr,yield_per_acre_kg,cost_yield_source,base_price_per_kg_inr,price_source,price_date
+Paddy,"Tamil Nadu;Andhra Pradesh;Karnataka;Kerala;West Bengal;Punjab;Uttar Pradesh;Bihar",Clay,High,Kharif,120,ICAR Crop Calendar / TNAU Agritech Portal,28000,2500,TNAU / CACP Cost of Cultivation Ref,22.0,CACP MSP 2024-25,2024-06
+Wheat,"Punjab;Uttar Pradesh;Rajasthan;Madhya Pradesh;Bihar;Gujarat",Loamy,Medium,Rabi,135,ICAR-IIWBR Crop Calendar,22000,1900,CACP Cost of Cultivation Ref,23.5,CACP MSP 2024-25,2024-06
+Maize,"Karnataka;Tamil Nadu;Andhra Pradesh;Maharashtra;Madhya Pradesh;Bihar",Loamy,Medium,Kharif,105,ICAR-IIMR Crop Calendar,20000,2800,CACP Cost of Cultivation Ref,21.0,CACP MSP 2024-25,2024-06
+Cotton,"Gujarat;Maharashtra;Tamil Nadu;Andhra Pradesh;Karnataka;Punjab;Rajasthan",Black,Medium,Kharif,165,ICAR-CICR Crop Calendar,35000,800,CACP Cost of Cultivation Ref,70.0,CACP MSP 2024-25,2024-06
+Sugarcane,"Tamil Nadu;Uttar Pradesh;Maharashtra;Karnataka;Andhra Pradesh;Gujarat",Loamy,High,Kharif,360,ICAR-SBI Crop Calendar,58000,35000,CACP Cost of Cultivation Ref,3.15,CACP FRP 2024-25,2024-06
+Groundnut,"Gujarat;Tamil Nadu;Andhra Pradesh;Karnataka;Rajasthan",Sandy,Low,Kharif,110,ICAR-DGR Crop Calendar,24000,1100,CACP Cost of Cultivation Ref,60.0,CACP MSP 2024-25,2024-06
+Bajra,"Rajasthan;Uttar Pradesh;Gujarat;Maharashtra;Tamil Nadu",Sandy,Low,Kharif,85,ICAR-AICRP Pearl Millet Calendar,14000,1200,CACP Cost of Cultivation Ref,26.0,CACP MSP 2024-25,2024-06
+Bengal Gram,"Madhya Pradesh;Maharashtra;Rajasthan;Uttar Pradesh;Karnataka",Black,Low,Rabi,100,ICAR-IIPR Crop Calendar,18000,900,CACP Cost of Cultivation Ref,56.0,CACP MSP 2024-25,2024-06
+Tomato,"Tamil Nadu;Karnataka;Andhra Pradesh;Maharashtra;Madhya Pradesh;Gujarat",Loamy,Medium,Rabi,110,ICAR-IIHR Crop Calendar,42000,12000,State Horticulture Ref 2024,15.0,Avg Mandi Reference 2024,2024-01
+Onion,"Maharashtra;Karnataka;Gujarat;Madhya Pradesh;Tamil Nadu;Rajasthan",Loamy,Medium,Rabi,120,ICAR-DOGR Crop Calendar,38000,9000,State Horticulture Ref 2024,20.0,Avg Mandi Reference 2024,2024-01
+Banana,"Tamil Nadu;Kerala;Maharashtra;Gujarat;Andhra Pradesh;Karnataka",Clay,High,Summer,330,ICAR-NRCB Crop Calendar,70000,20000,TNAU Horticulture Ref 2024,14.0,Avg Mandi Reference 2024,2024-01
+Coconut,"Kerala;Tamil Nadu;Karnataka;Andhra Pradesh;West Bengal",Sandy,High,Summer,365,Coconut Dev Board Crop Calendar,48000,6500,Coconut Dev Board Ref 2024,27.0,Coconut Dev Board Ref 2024,2024-01
+Potato,"Uttar Pradesh;West Bengal;Bihar;Punjab;Gujarat",Loamy,Medium,Rabi,95,ICAR-CPRI Crop Calendar,40000,10000,State Horticulture Ref 2024,12.0,Avg Mandi Reference 2024,2024-01
+Soybean,"Madhya Pradesh;Maharashtra;Rajasthan;Karnataka",Black,Medium,Kharif,100,ICAR-IISR Crop Calendar,19000,1000,CACP Cost of Cultivation Ref,44.0,CACP MSP 2024-25,2024-06
+Mustard,"Rajasthan;Uttar Pradesh;Madhya Pradesh;Punjab;West Bengal",Loamy,Low,Rabi,115,ICAR-DRMR Crop Calendar,16000,800,CACP Cost of Cultivation Ref,56.0,CACP MSP 2024-25,2024-06
