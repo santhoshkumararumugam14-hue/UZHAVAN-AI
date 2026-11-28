@@ -12,7 +12,7 @@ import sqlite3
 from datetime import datetime
 from werkzeug.security import generate_password_hash, check_password_hash
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "uzhavan.db")
+DB_PATH = "/tmp/uzhavan.db" if os.environ.get("VERCEL") else os.path.join(os.path.dirname(__file__), "uzhavan.db")
 
 # Sliding-window rate limit: max 5 failed logins in 300s per key
 _FAILED_ATTEMPTS: dict[str, list[float]] = {}

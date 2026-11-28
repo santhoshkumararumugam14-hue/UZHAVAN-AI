@@ -24,8 +24,12 @@ def _load_history() -> list[dict]:
 
 
 def _save_history(records: list[dict]) -> None:
-    with open(HISTORY_PATH, "w", encoding="utf-8") as f:
-        json.dump(records, f, indent=2, ensure_ascii=False)
+    target = "/tmp/mandi_prices_history.json" if os.environ.get("VERCEL") else HISTORY_PATH
+    try:
+        with open(target, "w", encoding="utf-8") as f:
+            json.dump(records, f, indent=2, ensure_ascii=False)
+    except Exception:
+        pass
 
 
 def append_price(crop: str, mandi: str, date_str: str, price: float) -> bool:
