@@ -229,9 +229,28 @@
     if (chatInp) chatInp.placeholder = t.chatPh;
   }
 
+  function animateProfitCounters() {
+    document.querySelectorAll(".crop-profit-val, [data-countup]").forEach(el => {
+      const raw = (el.textContent || "").replace(/[^\d]/g, "");
+      const target = parseInt(raw, 10);
+      if (!target || target <= 0 || el.dataset.counted) return;
+      el.dataset.counted = "1";
+      const start = performance.now();
+      const dur = 650;
+      const step = now => {
+        const p = Math.min((now - start) / dur, 1);
+        const val = Math.round(target * p);
+        el.textContent = "₹" + val.toLocaleString("en-IN");
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     hydrateHeroCard();
     applyExtraLang(localStorage.getItem("uzhavan_lang") || "தமிழ்");
+    animateProfitCounters();
   });
 
   window.applyExtraLang = applyExtraLang;
