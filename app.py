@@ -89,6 +89,7 @@ app.secret_key = _get_or_create_secret_key()
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
+    TEMPLATES_AUTO_RELOAD=True,
 )
 init_db()
 init_phase_b_tables()

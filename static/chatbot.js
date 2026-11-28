@@ -72,7 +72,15 @@
     box.textContent = "";
     const hist = loadHistory();
     if (hist.length === 0) {
-      appendMessageDOM("bot", "Vanakkam! Ask me about your recommended crops, profit, sowing date, festival demand, water, or budget.", "English", false);
+      const lang = getAppLang();
+      const greetings = {
+        "தமிழ்": "வணக்கம்! உங்கள் பரிந்துரைக்கப்பட்ட பயிர்கள், லாபம், விதைப்பு தேதி, மண்டி விலை அல்லது நீர் வசதி பற்றி கேளுங்கள்.",
+        "हिन्दी": "नमस्ते! अपनी अनुशंसित फसलों, लाभ, बुवाई की तारीख, मंडी भाव या बजट के बारे में पूछें।",
+        "తెలుగు": "నమస్కారం! మీ సిఫార్సు చేసిన పంటలు, లాభం, విత్తే తేదీ లేదా మార్కెట్ ధర గురించి అడగండి.",
+        "മലയാളം": "നമസ്കാരം! ശുപാർശ ചെയ്ത വിളകൾ, ലാഭം, വിതയ്ക്കുന്ന തീയതി, വിപണി വില എന്നിവയെക്കുറിച്ച് ചോദിക്കൂ.",
+        "ಕನ್ನಡ": "ನಮಸ್ಕಾರ! ಶಿಫಾರಸು ಮಾಡಿದ ಬೆಳೆಗಳು, ಲಾಭ, ಬಿತ್ತನೆ ದಿನಾಂಕ ಅಥವಾ ಮಾರುಕಟ್ಟೆ ಬೆಲೆ ಬಗ್ಗೆ ಕೇಳಿ.",
+      };
+      appendMessageDOM("bot", greetings[lang] || "Vanakkam! Ask me about your recommended crops, profit, sowing date, festival demand, water, or budget.", lang, false);
       return;
     }
     hist.forEach(item => appendMessageDOM(item.sender, item.text, item.lang || "English", false));

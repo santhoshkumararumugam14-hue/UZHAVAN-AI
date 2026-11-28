@@ -146,19 +146,19 @@
         <div class="c2-feature-grid">
           <button type="button" class="c2-feature-card" onclick="document.getElementById('form-section').scrollIntoView({behavior:'smooth'})">
             <span class="c2-feature-icon">🌾</span>
-            <span>Get Crop Suggestion</span>
+            <span id="feat-btn-suggest">Get Crop Suggestion</span>
           </button>
           <button type="button" class="c2-feature-card" onclick="switchSection('doctor')">
             <span class="c2-feature-icon">📸</span>
-            <span>Disease Doctor</span>
+            <span id="feat-btn-doctor">Disease Doctor</span>
           </button>
           <button type="button" class="c2-feature-card" onclick="switchSection('diary')">
             <span class="c2-feature-icon">📓</span>
-            <span>My Farm Diary</span>
+            <span id="feat-btn-diary">My Farm Diary</span>
           </button>
           <button type="button" class="c2-feature-card" onclick="if(typeof toggleChatPanel==='function'){toggleChatPanel();}else{document.getElementById('chat-fab')?.click();}">
             <span class="c2-feature-icon">💬</span>
-            <span>Ask Chatbot (Tamil)</span>
+            <span id="feat-btn-chat">Ask Chatbot (Tamil)</span>
           </button>
         </div>
 
@@ -509,7 +509,7 @@
     <!-- TAB 6: MY FARM DIARY (Feature B1) -->
     <div id="section-diary" class="tab-section">
       <div class="container">
-        <h2 class="features-title">📒 My Farm Diary</h2>
+        <h2 class="features-title" id="diary-title">📒 My Farm Diary</h2>
         <div id="diary-farm-meta" class="graph-summary-line" style="margin-bottom:12px;"></div>
         <div class="graph-card" style="margin-bottom:16px;">
           <div class="graph-card-header">
@@ -526,14 +526,14 @@
     <!-- TAB 7: DISEASE DOCTOR (Feature B2 + C4 Camera First) -->
     <div id="section-doctor" class="tab-section">
       <div class="container">
-        <h2 class="features-title">🩺 Disease Doctor</h2>
+        <h2 class="features-title" id="doctor-title">🩺 Disease Doctor</h2>
         <div class="graph-card" style="margin-bottom:16px;">
           <div class="doctor-camera-hero">
             <input type="file" id="disease-photo-input" style="display:none;" accept="image/*" onchange="handleDoctorFileSelected()">
-            <button type="button" class="doctor-cam-btn" onclick="triggerDoctorCamera(true)">
+            <button type="button" id="doctor-cam-btn" class="doctor-cam-btn" onclick="triggerDoctorCamera(true)">
               📸 Take Photo of Leaf
             </button>
-            <button type="button" class="doctor-gallery-btn" onclick="triggerDoctorCamera(false)">
+            <button type="button" id="doctor-gallery-btn" class="doctor-gallery-btn" onclick="triggerDoctorCamera(false)">
               📁 Upload from Gallery
             </button>
             <img id="doctor-photo-preview" class="doctor-preview-img" alt="Leaf preview" style="display:none;">
@@ -542,24 +542,24 @@
         </div>
 
         <div id="symptom-checker-box" class="graph-card" style="margin-bottom:16px;">
-          <h3 style="margin-top:0;">🌿 Symptom Checker (TNAU 12-Disease Guide)</h3>
+          <h3 id="symp-title" style="margin-top:0;">🌿 Symptom Checker (TNAU 12-Disease Guide)</h3>
           <div class="form-row" style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
             <div class="form-group" style="flex:1; min-width:180px;">
-              <label class="form-label" for="symp-yellow">1. Leaf yellow ah? (இலை மஞ்சளாக உள்ளதா?)</label>
+              <label class="form-label" id="lbl-symp-yellow" for="symp-yellow">1. Leaf yellow ah? (இலை மஞ்சளாக உள்ளதா?)</label>
               <select id="symp-yellow" class="form-select">
                 <option value="yes">Yes (ஆம்)</option>
                 <option value="no">No (இல்லை)</option>
               </select>
             </div>
             <div class="form-group" style="flex:1; min-width:180px;">
-              <label class="form-label" for="symp-spots">2. Pulli irukka? (இலையில் புள்ளிகள் உள்ளதா?)</label>
+              <label class="form-label" id="lbl-symp-spots" for="symp-spots">2. Pulli irukka? (இலையில் புள்ளிகள் உள்ளதா?)</label>
               <select id="symp-spots" class="form-select">
                 <option value="no">No (இல்லை)</option>
                 <option value="yes">Yes (ஆம்)</option>
               </select>
             </div>
             <div class="form-group" style="flex:1; min-width:180px;">
-              <label class="form-label" for="symp-crop">Crop (பயிர்)</label>
+              <label class="form-label" id="lbl-symp-crop" for="symp-crop">Crop (பயிர்)</label>
               <select id="symp-crop" class="form-select">
                 <option value="Black Gram">Black Gram</option>
                 <option value="Paddy">Paddy</option>
@@ -574,7 +574,7 @@
               </select>
             </div>
           </div>
-          <button type="button" class="btn-submit" style="width:auto; padding:10px 20px;" onclick="runSymptomChecker()">
+          <button type="button" id="btn-check-symptoms" class="btn-submit" style="width:auto; padding:10px 20px;" onclick="runSymptomChecker()">
             🩺 Check Symptoms
           </button>
         </div>
@@ -586,11 +586,11 @@
     <!-- TAB 8: FERTILIZER CALCULATOR (Feature B3) -->
     <div id="section-fertilizer" class="tab-section">
       <div class="container">
-        <h2 class="features-title">🧪 Fertilizer Calculator (TNAU 2024)</h2>
+        <h2 class="features-title" id="fert-title">🧪 Fertilizer Calculator (TNAU 2024)</h2>
         <div class="graph-card" style="margin-bottom:16px;">
           <div class="form-row" style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
             <div class="form-group" style="flex:1; min-width:180px;">
-              <label class="form-label" for="fert-crop-select">Crop</label>
+              <label class="form-label" id="lbl-fert-crop" for="fert-crop-select">Crop</label>
               <select id="fert-crop-select" class="form-select" onchange="this.dataset.userEdited='1'; calculateFertilizerUI();">
                 <option value="Black Gram">Black Gram</option>
                 <option value="Green Gram">Green Gram</option>
@@ -604,15 +604,15 @@
               </select>
             </div>
             <div class="form-group" style="flex:1; min-width:140px;">
-              <label class="form-label" for="fert-acres-input">Land (Acres)</label>
+              <label class="form-label" id="lbl-fert-acres" for="fert-acres-input">Land (Acres)</label>
               <input type="number" step="0.1" min="0.1" id="fert-acres-input" class="form-input" value="2.5" oninput="this.dataset.userEdited='1';">
             </div>
             <div class="form-group" style="flex:1; min-width:160px;">
-              <label class="form-label" for="fert-district-input">District</label>
+              <label class="form-label" id="lbl-fert-district" for="fert-district-input">District</label>
               <input type="text" id="fert-district-input" class="form-input" value="Chengalpattu" oninput="this.dataset.userEdited='1';">
             </div>
           </div>
-          <button type="button" class="btn-submit" style="width:auto; padding:10px 20px;" onclick="calculateFertilizerUI()">
+          <button type="button" id="btn-calc-fert" class="btn-submit" style="width:auto; padding:10px 20px;" onclick="calculateFertilizerUI()">
             🧮 Calculate NPK &amp; Cost
           </button>
         </div>
@@ -622,7 +622,7 @@
             <div id="fert-table-wrap"></div>
           </div>
           <div class="graph-card">
-            <h3 style="margin-top:0;">Fertilizer Cost Split</h3>
+            <h3 id="fert-split-title" style="margin-top:0;">Fertilizer Cost Split</h3>
             <div class="chart-wrap" style="height:220px;">
               <canvas id="fertDonutChart"></canvas>
             </div>
@@ -698,19 +698,19 @@
       </button>
       <button type="button" class="nav-item" id="nav-diary" onclick="switchSection('diary')">
         <span class="nav-item-icon" aria-hidden="true">📒</span>
-        <span>Diary</span>
+        <span id="nav-diary-label">Diary</span>
       </button>
       <button type="button" class="nav-item" id="nav-doctor" onclick="switchSection('doctor')">
         <span class="nav-item-icon" aria-hidden="true">🩺</span>
-        <span>Doctor</span>
+        <span id="nav-doctor-label">Doctor</span>
       </button>
       <button type="button" class="nav-item" id="nav-fertilizer" onclick="switchSection('fertilizer')">
         <span class="nav-item-icon" aria-hidden="true">🧪</span>
-        <span>Fertilizer</span>
+        <span id="nav-fertilizer-label">Fertilizer</span>
       </button>
       <button type="button" class="nav-item" id="nav-chat" onclick="if(typeof toggleChatPanel==='function'){toggleChatPanel();}else{document.getElementById('chat-fab')?.click();}">
         <span class="nav-item-icon" aria-hidden="true">💬</span>
-        <span>Chat</span>
+        <span id="nav-chat-label">Chat</span>
       </button>
       {% if current_farmer %}
       <button type="button" class="nav-item" id="nav-history" onclick="switchSection('history')">

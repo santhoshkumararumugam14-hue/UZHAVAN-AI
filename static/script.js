@@ -884,6 +884,9 @@ function applyLang() {
   setText("lbl-auth-password", t.lblAuthPassword);
   setText("lbl-auth-confirm", t.lblAuthConfirm);
   setText("btn-login-submit", t.btnLoginSubmit);
+  if (typeof window.applyExtraLang === "function") {
+    window.applyExtraLang(currentLang);
+  }
   setText("btn-signup-submit", t.btnSignupSubmit);
   setText("btn-logout", t.btnLogout);
   setText("auth-no-acct", t.authNoAcct);
@@ -925,6 +928,14 @@ function updateDistricts(state) {
   const searchInput = document.getElementById("district-search");
   if (searchInput) searchInput.value = "";
   renderDistrictList(currentDistricts);
+  const distFilter = document.getElementById("dist-state-filter");
+  if (distFilter && state) {
+    const hasOpt = Array.from(distFilter.options).some(o => o.value === state);
+    if (hasOpt) {
+      distFilter.value = state;
+      filterTnDistricts();
+    }
+  }
 }
 
 function renderDistrictList(list) {
@@ -1523,6 +1534,10 @@ async function loadTnDistrictsTable() {
         const totalCount = tnDistrictsCache.length;
         stateSel.innerHTML = `<option value="ALL">All States (${totalCount})</option>` +
           data.states.map(s => `<option value="${escapeHtml(s.state)}">${escapeHtml(s.state)} (${s.count})</option>`).join("");
+        const mainState = document.getElementById("state-select")?.value;
+        if (mainState && data.states.some(s => s.state === mainState)) {
+          stateSel.value = mainState;
+        }
       }
       if (srcEl && data.sources && data.sources.official_sources) {
         const s = data.sources.official_sources;
