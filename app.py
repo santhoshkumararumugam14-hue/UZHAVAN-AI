@@ -63,32 +63,33 @@ from auth_db import (
     get_farmer_history,
 )
 
-def _get_or_create_secret_key() -> str:
+def _get_stable_secret_key() -> str:
     env_key = os.getenv("FLASK_SECRET_KEY", "").strip()
     if env_key:
         return env_key
+    if os.getenv("VERCEL"):
+        raise RuntimeError(
+            "CRITICAL SERVER CONFIG ERROR: FLASK_SECRET_KEY is missing in Vercel environment variables."
+        )
     key_file = os.path.join(os.path.dirname(__file__), ".flask_secret")
     if os.path.exists(key_file):
-        try:
-            saved = open(key_file, encoding="utf-8").read().strip()
-            if saved:
-                return saved
-        except Exception:
-            pass
+        saved = open(key_file, encoding="utf-8").read().strip()
+        if saved:
+            return saved
     new_key = secrets.token_hex(32)
-    try:
-        with open(key_file, "w", encoding="utf-8") as f:
-            f.write(new_key)
-    except Exception:
-        pass
+    with open(key_file, "w", encoding="utf-8") as f:
+        f.write(new_key)
     return new_key
 
 
 app = Flask(__name__)
-app.secret_key = _get_or_create_secret_key()
+app.secret_key = _get_stable_secret_key()
+_is_https = bool(os.getenv("VERCEL") or os.getenv("SESSION_COOKIE_SECURE", "").lower() == "true")
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=_is_https,
+    PERMANENT_SESSION_LIFETIME=timedelta(days=7),
     TEMPLATES_AUTO_RELOAD=True,
 )
 init_db()
@@ -113,13 +114,20 @@ except ImportError:
 
 
 @app.after_request
-def add_cors_headers(response):
+def add_cors_and_cache_headers(response):
     origin = (request.headers.get("Origin") or "").rstrip("/")
     if origin and (origin in _ALLOWED_ORIGINS or origin.endswith(".vercel.app")):
         response.headers["Access-Control-Allow-Origin"] = origin
         response.headers["Access-Control-Allow-Credentials"] = "true"
         response.headers["Access-Control-Allow-Headers"] = "Content-Type, X-CSRF-Token"
         response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    if (
+        request.path in ("/", "/login", "/signup", "/profile", "/logout", "/predict")
+        or request.path.startswith("/api/")
+    ):
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, private, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
     return response
 
 
@@ -148,12 +156,32 @@ def verify_csrf():
 @app.context_processor
 def inject_auth_and_csrf():
     farmer = None
-    fid = session.get("farmer_id")
+    fid = session.get("user_id") or session.get("farmer_id")
     if fid:
         farmer = get_farmer_by_id(fid)
         if not farmer:
             session.pop("farmer_id", None)
+            session.pop("user_id", None)
+            session.pop("farmer_name", None)
+            session.pop("authenticated", None)
     return {"csrf_token": get_csrf_token, "current_farmer": farmer}
+
+
+@app.route("/api/auth/me", methods=["GET"])
+def api_auth_me():
+    """Single source of truth for frontend authentication state (no sensitive fields)."""
+    fid = session.get("user_id") or session.get("farmer_id")
+    farmer = get_farmer_by_id(fid) if fid else None
+    if not farmer:
+        return jsonify({"authenticated": False}), 200
+    profile = get_logged_in_farm_profile(farmer)
+    return jsonify({
+        "authenticated": True,
+        "user_id": farmer["id"],
+        "farmer_name": farmer["full_name"],
+        "preferred_language": farmer.get("preferred_language", "தமிழ்"),
+        "farm_profile_available": bool(profile.get("farm_profile_available")),
+    }), 200
 
 
 def login_required(fn):
@@ -598,28 +626,41 @@ def api_price_history():
 
 
 # ====================== PHASE B: DIARY, DISEASE DOCTOR, FERTILIZER, PRICE ALERT ======================
-def _current_phone_and_profile():
-    farmer = get_farmer_by_id(session["farmer_id"]) if session.get("farmer_id") else None
+def _require_authenticated_farmer():
+    fid = session.get("user_id") or session.get("farmer_id")
+    farmer = get_farmer_by_id(fid) if fid else None
+    if not farmer:
+        return None, None, None
     profile = get_logged_in_farm_profile(farmer)
-    return profile["phone"], profile
+    return farmer, profile["phone"], profile
+
+
+def _safe_profile_payload(profile: dict) -> dict:
+    return {k: v for k, v in profile.items() if k != "phone"}
 
 
 @app.route("/api/farm-profile", methods=["GET"])
 def api_farm_profile():
-    phone, profile = _current_phone_and_profile()
+    farmer, phone, profile = _require_authenticated_farmer()
+    if not farmer:
+        return jsonify({"authenticated": False, "error": "Authentication required"}), 401
     alerts = get_recent_price_alerts(phone)
-    return jsonify({"profile": profile, "alerts": alerts}), 200
+    return jsonify({"authenticated": True, "profile": _safe_profile_payload(profile), "alerts": alerts}), 200
 
 
 @app.route("/api/diary", methods=["GET"])
 def api_diary():
-    phone, profile = _current_phone_and_profile()
-    return jsonify({"diary": get_diary(phone), "profile": profile}), 200
+    farmer, phone, profile = _require_authenticated_farmer()
+    if not farmer:
+        return jsonify({"authenticated": False, "error": "Authentication required"}), 401
+    return jsonify({"diary": get_diary(phone), "profile": _safe_profile_payload(profile)}), 200
 
 
 @app.route("/api/diary/toggle", methods=["POST"])
 def api_diary_toggle():
-    phone, _ = _current_phone_and_profile()
+    farmer, phone, _ = _require_authenticated_farmer()
+    if not farmer:
+        return jsonify({"authenticated": False, "error": "Authentication required"}), 401
     payload = request.get_json(silent=True) or {}
     task_id = payload.get("task_id")
     done = bool(payload.get("done"))
@@ -630,52 +671,62 @@ def api_diary_toggle():
 
 @app.route("/api/diary/add", methods=["POST"])
 def api_diary_add():
-    phone, profile = _current_phone_and_profile()
+    farmer, phone, profile = _require_authenticated_farmer()
+    if not farmer:
+        return jsonify({"authenticated": False, "error": "Authentication required"}), 401
     payload = request.get_json(silent=True) or {}
     crop_name = (payload.get("crop_name") or profile["crop"]).strip()
     title = (payload.get("title") or "").strip()
     day_num = int(payload.get("day_num") or 30)
     if not title:
         return jsonify({"error": "Task title required"}), 400
-    return jsonify({"diary": add_diary_task(phone, crop_name, profile["district"], title, day_num)}), 200
+    return jsonify({"diary": add_diary_task(phone, crop_name, profile.get("district") or "Chengalpattu", title, day_num)}), 200
 
 
 @app.route("/api/disease-doctor/analyze", methods=["POST"])
 def api_disease_doctor_analyze():
-    _, profile = _current_phone_and_profile()
+    fid = session.get("user_id") or session.get("farmer_id")
+    farmer = get_farmer_by_id(fid) if fid else None
+    profile = get_logged_in_farm_profile(farmer)
     photo = request.files.get("photo")
     if not photo:
         return jsonify({"available": False, "error": "Live Data Not Available - Try Symptom Checker"}), 400
     img_bytes = photo.read()
-    res = analyze_leaf_photo(img_bytes, photo.mimetype or "image/jpeg", profile["district"])
+    res = analyze_leaf_photo(img_bytes, photo.mimetype or "image/jpeg", profile.get("district") or "Chengalpattu")
     return jsonify(res), 200
 
 
 @app.route("/api/disease-doctor/symptoms", methods=["POST"])
 def api_disease_doctor_symptoms():
-    _, profile = _current_phone_and_profile()
+    fid = session.get("user_id") or session.get("farmer_id")
+    farmer = get_farmer_by_id(fid) if fid else None
+    profile = get_logged_in_farm_profile(farmer)
     payload = request.get_json(silent=True) or {}
     yellow_leaf = bool(payload.get("yellow_leaf"))
     spots = bool(payload.get("spots"))
     crop_hint = (payload.get("crop_hint") or "").strip()
-    return jsonify(symptom_checker(yellow_leaf, spots, crop_hint, profile["district"])), 200
+    return jsonify(symptom_checker(yellow_leaf, spots, crop_hint, profile.get("district") or "Chengalpattu")), 200
 
 
 @app.route("/api/fertilizer", methods=["GET"])
 def api_fertilizer():
-    _, profile = _current_phone_and_profile()
-    crop = (request.args.get("crop") or profile["crop"]).strip()
+    fid = session.get("user_id") or session.get("farmer_id")
+    farmer = get_farmer_by_id(fid) if fid else None
+    profile = get_logged_in_farm_profile(farmer)
+    crop = (request.args.get("crop") or profile.get("crop") or "Black Gram").strip()
     acres_str = request.args.get("acres")
-    acres = float(acres_str) if acres_str else float(profile["land_acre"])
-    district = (request.args.get("district") or profile["district"]).strip()
+    acres = float(acres_str) if acres_str else float(profile.get("land_acre") or 2.5)
+    district = (request.args.get("district") or profile.get("district") or "Chengalpattu").strip()
     return jsonify(calculate_fertilizer(crop, acres, district)), 200
 
 
 @app.route("/api/price-alerts", methods=["GET", "POST"])
 def api_price_alerts():
-    phone, profile = _current_phone_and_profile()
-    crop = (request.args.get("crop") or profile["crop"]).strip()
-    district = (request.args.get("district") or profile["district"]).strip()
+    farmer, phone, profile = _require_authenticated_farmer()
+    if not farmer:
+        return jsonify({"authenticated": False, "error": "Authentication required"}), 401
+    crop = (request.args.get("crop") or profile.get("crop") or "Black Gram").strip()
+    district = (request.args.get("district") or profile.get("district") or "Chengalpattu").strip()
     override_str = request.args.get("override_price")
     override_val = float(override_str) if override_str else None
     check_res = check_and_save_price_alert(phone, crop, district, override_price=override_val)
@@ -727,8 +778,15 @@ def login():
             farmer = authenticate_farmer(mobile, password)
             if farmer:
                 clear_failed_attempts(rate_key)
+                session.clear()
+                session.permanent = True
                 session["farmer_id"] = farmer["id"]
-                next_url = request.args.get("next") or url_for("profile")
+                session["user_id"] = farmer["id"]
+                session["farmer_name"] = farmer["full_name"]
+                session["authenticated"] = True
+                next_url = request.args.get("next", "")
+                if not next_url.startswith("/") or next_url.startswith("//"):
+                    next_url = url_for("home")
                 return redirect(next_url)
             record_failed_attempt(rate_key)
             error = "Invalid mobile number or password."
@@ -759,8 +817,13 @@ def signup():
         else:
             ok, res = create_farmer(full_name, mobile, password, pref_lang)
             if ok:
+                session.clear()
+                session.permanent = True
                 session["farmer_id"] = res
-                return redirect(url_for("profile"))
+                session["user_id"] = res
+                session["farmer_name"] = full_name
+                session["authenticated"] = True
+                return redirect(url_for("home"))
             error = str(res)
     return render_template("signup.html", error=error)
 
@@ -768,10 +831,7 @@ def signup():
 @app.route("/logout", methods=["POST"])
 def logout():
     verify_csrf()
-    session.pop("farmer_id", None)
-    session.pop("last_report_full", None)
-    session.pop("last_report", None)
-    session.pop("chat_last_crop", None)
+    session.clear()
     return redirect(url_for("home"))
 
 

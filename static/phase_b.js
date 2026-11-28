@@ -44,7 +44,11 @@
     if (!wrap) return;
 
     try {
-      const res = await fetch("/api/diary");
+      const res = await fetch("/api/diary", { credentials: "include", cache: "no-store" });
+      if (res.status === 401) {
+        wrap.innerHTML = `<div class="unavailable-state"><div class="unavailable-icon">🔒</div><h3 class="unavailable-title">Login Required</h3><p class="unavailable-text">Please login to view and save your personal Farm Diary.</p><a href="/login?next=/" class="unavailable-btn" style="text-decoration:none;display:inline-flex;align-items:center;">🔑 Login</a></div>`;
+        return;
+      }
       const data = await res.json();
       const diary = data.diary || {};
       const profile = data.profile || {};

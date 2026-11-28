@@ -97,11 +97,11 @@ def _parse_dmy_or_iso(dt_str: str) -> date:
 def get_logged_in_farm_profile(farmer: dict | None) -> dict:
     """Read saved farm details from existing recommendation_history for the logged-in farmer."""
     if not farmer:
-        return {"logged_in": False, "phone": "guest", "district": "Chengalpattu", "soil": "Clay", "land_acre": 2.5, "crop": "Black Gram"}
+        return {"logged_in": False, "farm_profile_available": False, "phone": "guest", "district": "Chengalpattu", "soil": "Clay", "land_acre": 2.5, "crop": "Black Gram"}
     with get_db() as conn:
         row = conn.execute(
             """
-            SELECT district, soil, acreage, top_crop
+            SELECT state, district, soil, water, budget, acreage, top_crop
             FROM recommendation_history
             WHERE farmer_id = ?
             ORDER BY id DESC LIMIT 1
@@ -111,20 +111,30 @@ def get_logged_in_farm_profile(farmer: dict | None) -> dict:
     if row:
         return {
             "logged_in": True,
+            "farm_profile_available": True,
             "phone": farmer["mobile"],
             "farmer_name": farmer["full_name"],
-            "district": row["district"] or "Chengalpattu",
-            "soil": row["soil"] or "Clay",
+            "preferred_language": farmer.get("preferred_language", "தமிழ்"),
+            "state": row["state"] or "Tamil Nadu",
+            "district": row["district"] or "",
+            "soil": row["soil"] or "",
+            "water": row["water"] or "Medium",
+            "budget": float(row["budget"] or 25000),
             "land_acre": float(row["acreage"] or 2.5),
             "crop": row["top_crop"] or "Black Gram",
         }
     return {
         "logged_in": True,
+        "farm_profile_available": False,
         "phone": farmer["mobile"],
         "farmer_name": farmer["full_name"],
-        "district": "Chengalpattu",
-        "soil": "Clay",
-        "land_acre": 2.5,
+        "preferred_language": farmer.get("preferred_language", "தமிழ்"),
+        "state": "",
+        "district": "",
+        "soil": "",
+        "water": "",
+        "budget": None,
+        "land_acre": None,
         "crop": "Black Gram",
     }
 

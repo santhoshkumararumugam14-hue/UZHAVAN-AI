@@ -1,7 +1,7 @@
-const CACHE_NAME = 'kisanmitra-ai-v23';
+const CACHE_NAME = 'kisanmitra-ai-v24';
 const STATIC_ASSETS = [
-  '/',
   '/static/style.css',
+  '/static/part_c.css',
   '/static/script.js',
   '/districts.json',
   '/districts_latlon.json'
@@ -25,8 +25,16 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
-  // Never cache API/live-data responses
-  if (url.pathname.startsWith('/api/') || url.pathname === '/predict') {
+  // Never cache API, auth, or HTML document routes so login state is never stale
+  if (
+    url.pathname.startsWith('/api/')
+    || url.pathname === '/'
+    || url.pathname === '/login'
+    || url.pathname === '/signup'
+    || url.pathname === '/profile'
+    || url.pathname === '/logout'
+    || url.pathname === '/predict'
+  ) {
     return event.respondWith(fetch(event.request));
   }
   // Network-first for HTML/CSS/JS so updates apply immediately, falling back to cache offline

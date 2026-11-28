@@ -505,3 +505,51 @@ button:active, .btn-submit:active, .water-pill:active {
   background: #3B2F0B;
   color: #FEF3C7;
 }
+
+/* Authenticated User Menu Dropdown */
+.user-menu-wrap {
+  position: relative;
+}
+.user-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 170px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+  padding: 6px;
+  z-index: 2000;
+}
+.user-dropdown.open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.user-dropdown a,
+.user-dropdown button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border: none;
+  background: transparent;
+  color: #1E293B;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 38px !important;
+}
+.user-dropdown a:hover,
+.user-dropdown button:hover {
+  background: #F0FDF4;
+  color: #1A7F37;
+}
+.user-dropdown .logout-menu-btn:hover {
+  background: #FEF2F2;
+  color: #DC2626;
+}
