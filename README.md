@@ -33,12 +33,10 @@ KisanMitra AI is a multilingual, mobile-first agricultural decision support plat
 
 ---
 
-## 🚀 Run Locally
+## 🌐 Access the App
 
-```bash
-pip install -r requirements.txt
-cp .env.example .env
-python app.py
-```
+Open the live deployed application directly in your browser (desktop or mobile):
 
-Open `http://127.0.0.1:5000` in your browser.
+👉 **https://uzhavan-ai-sigma.vercel.app/**
+
+- **Project Abstract & Model Documentation:** [PROJECT_ABSTRACT.md](PROJECT_ABSTRACT.md)
